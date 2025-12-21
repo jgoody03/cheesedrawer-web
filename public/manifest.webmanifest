@@ -1,0 +1,36 @@
+{
+  "name": "CheeseDrawer",
+  "short_name": "CheeseDrawer",
+  "description": "A cozy home base for your recipes, lists, and daily life.",
+  "start_url": "/?source=a2hs",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fff7d6",
+  "theme_color": "#fff7d6",
+  "icons": [
+    {
+      "src": "/icons/cheesedrawer-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/cheesedrawer-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/cheesedrawer-192-maskable.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icons/cheesedrawer-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

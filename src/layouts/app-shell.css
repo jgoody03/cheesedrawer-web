@@ -1,0 +1,372 @@
+/* ========= Overall Shell ========= */
+
+
+
+/* ========= Top Header (mobile only; hidden on desktop) ========= */
+.app-header-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Header & layout */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 0.75rem;
+  background: #fffdf6;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.app-header-left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.app-header-right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+}
+
+/* Brand (logo + text) */
+.app-header-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Circle around the logo image */
+.app-logo-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid #f6d88a;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Text styling */
+.app-logo-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.app-logo-title {
+  font-family: "Dancing Script", cursive;
+  font-size: 1.55rem;
+  font-weight: 600;
+  color: #6b4b25;
+  letter-spacing: 0.5px;
+}
+
+@media (max-width: 480px) {
+  .app-logo-title {
+    font-size: 0.95rem;
+  }
+}
+
+/* Logout button */
+.app-header-logout {
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 999px;
+  padding: 0.3rem 0.9rem;
+  background: #ffffff;
+  font-size: 0.85rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.app-header-logout:hover {
+  background: #fff4cf;
+}
+
+
+/* ========= Sidebar – mobile (off-canvas overlay) ========= */
+
+.app-sidebar {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease-out;
+  z-index: 30;
+}
+
+.app-sidebar-open {
+  pointer-events: auto;
+  opacity: 1;
+}
+
+.app-sidebar-inner {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 260px;
+  background: #fffaf0;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.15);
+  padding: 1rem;
+}
+
+.app-sidebar-header h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+}
+
+.app-sidebar-subtitle {
+  margin: 0 0 1rem;
+  font-size: 0.85rem;
+  color: #6b4b25;
+}
+
+/* Sidebar links */
+.app-sidebar-nav a,
+.app-nav-link {
+  display: block;
+  padding: 0.5rem 0;
+  color: #4b3b23;
+  text-decoration: none;
+}
+
+.app-nav-link-active {
+  font-weight: 600;
+}
+
+/* ========= Main content fills screen under the header ========= */
+
+.app-main {
+  flex: 1;
+  overflow: auto;
+  padding: 0;
+}
+
+/* ========= Desktop Layout ========= */
+
+@media (min-width: 900px) {
+
+
+  /* Hide mobile header on desktop (keep title/branding in sidebar) */
+  .app-header {
+    display: none;
+  }
+
+  .app-sidebar {
+    position: static;
+    pointer-events: auto;
+    opacity: 1;
+    width: 260px;
+  }
+
+  .app-sidebar-inner {
+    position: static;
+    height: 100vh;
+    box-shadow: none;
+    border-right: 1px solid rgba(0, 0, 0, 0.06);
+  }
+
+  .app-main {
+    padding: 1.5rem;
+  }
+}
+
+/* === CHEESEDRAWER HEADER OVERRIDES === */
+
+.app-header {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 0.5rem 0.75rem !important;
+  background: #fffdf6 !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06) !important;
+}
+
+.app-header-left {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 0.75rem !important;
+}
+
+.app-header-right {
+  margin-left: auto !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+/* Brand row: logo next to text */
+.app-header-brand {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 0.5rem !important;
+}
+
+/* Logo circle */
+.app-logo-mark {
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: 50% !important;
+  overflow: hidden !important;
+  border: 2px solid #f6d88a !important;
+  background: #fff !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* Clamp the image size, even if global img styles exist */
+.app-logo-mark img,
+.app-logo-img {
+  width: 30px !important;
+  height: 30px !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+
+/* Title styling: cursive, larger, colored */
+.app-logo-title {
+  font-family: "Dancing Script", cursive !important;
+  font-size: 1.55rem !important;
+  font-weight: 600 !important;
+  color: #6b4b25 !important;
+  letter-spacing: 0.5px !important;
+}
+
+/* Logout button look */
+.app-header-logout {
+  border: 1px solid rgba(0, 0, 0, 0.08) !important;
+  border-radius: 999px !important;
+  padding: 0.3rem 0.9rem !important;
+  background: #ffffff !important;
+  font-size: 0.85rem !important;
+  cursor: pointer !important;
+  white-space: nowrap !important;
+}
+
+.app-header-logout:hover {
+  background: #fff4cf !important;
+}
+
+/* ========== CheeseDrawer Header (isolated) ========== */
+
+.cd-header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 0.75rem;
+  background: #fffdf6;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+/* Left: hamburger + brand */
+.cd-header-left {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* Brand row: logo next to text */
+.cd-brand {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Logo circle */
+.cd-logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid #f6d88a;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Clamp image size no matter what global img styles say */
+.cd-logo img,
+.cd-logo-img {
+  width: 30px !important;
+  height: 30px !important;
+  object-fit: cover;
+  display: block;
+}
+
+/* Text next to logo */
+.cd-brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Title styling: cursive, larger, colored */
+.cd-title {
+  font-family: "Dancing Script", cursive;
+  font-size: 1.55rem;
+  font-weight: 600;
+  color: #6b4b25;
+  letter-spacing: 0.5px;
+}
+
+/* Right side: logout */
+.cd-header-right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+}
+
+.cd-logout {
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 999px;
+  padding: 0.3rem 0.9rem;
+  background: #ffffff;
+  font-size: 0.85rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.cd-logout:hover {
+  background: #fff4cf;
+}
+
+/* Optional: adjust title on very small screens */
+@media (max-width: 480px) {
+  .cd-title {
+    font-size: 1.1rem;
+  }
+}
+
+/* Desktop: if you *still* want header hidden at >=900px, uncomment this.
+   For now, let's keep it visible so you can see it while tweaking. */
+/*
+@media (min-width: 900px) {
+  .cd-header {
+    display: none;
+  }
+}
+*/
+.cd-title {
+  font-family: "Dancing Script", cursive !important;
+  font-size: 1.55rem;
+  font-weight: 600;
+  color: #6b4b25;
+  letter-spacing: 0.5px;
+}
+
+/* Optional: slightly smaller on tiny screens */
+@media (max-width: 480px) {
+  .cd-title {
+    font-size: 1.1rem;
+  }
+}

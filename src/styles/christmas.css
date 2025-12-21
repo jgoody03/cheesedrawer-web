@@ -1,0 +1,248 @@
+/* src/styles/christmas.css */
+
+/* =========================================================
+   Snow intensity system
+   Controlled by: body[data-snow="off|subtle|cozy|blizzard"]
+   (Set by main.jsx on load + Settings.jsx on change)
+========================================================= */
+
+/* Defaults if something goes wrong */
+body {
+  --cd-snow-opacity: 0.0;
+  --cd-snow-speed: 12s;
+  --cd-snow-wind: 0px;
+
+  /* density: smaller = more flakes */
+  --cd-snow-a: 360px;
+  --cd-snow-b: 320px;
+  --cd-snow-c: 420px;
+
+  /* flake sizes (bigger in blizzard) */
+  --cd-flake-1: 1.4px;
+  --cd-flake-2: 1.1px;
+  --cd-flake-3: 0.9px;
+}
+
+/* OFF */
+body[data-snow="off"] {
+  --cd-snow-opacity: 0;
+  --cd-snow-speed: 12s;
+  --cd-snow-wind: 0px;
+}
+
+/* SUBTLE (clearly visible but light) */
+body[data-snow="subtle"] {
+  --cd-snow-opacity: 0.28;
+  --cd-snow-speed: 13.5s;
+  --cd-snow-wind: 10px;
+
+  --cd-snow-a: 320px;
+  --cd-snow-b: 280px;
+  --cd-snow-c: 360px;
+
+  --cd-flake-1: 1.4px;
+  --cd-flake-2: 1.1px;
+  --cd-flake-3: 0.9px;
+}
+
+/* COZY (noticeable snowfall) */
+body[data-snow="cozy"] {
+  --cd-snow-opacity: 0.48;
+  --cd-snow-speed: 9.5s;
+  --cd-snow-wind: 28px;
+
+  --cd-snow-a: 220px;
+  --cd-snow-b: 190px;
+  --cd-snow-c: 260px;
+
+  --cd-flake-1: 1.7px;
+  --cd-flake-2: 1.3px;
+  --cd-flake-3: 1.0px;
+}
+
+/* BLIZZARD (dense + fast + WIND) */
+body[data-snow="blizzard"] {
+  --cd-snow-opacity: 0.88;
+  --cd-snow-speed: 4.2s;
+  --cd-snow-wind: 140px;
+
+  --cd-snow-a: 110px;
+  --cd-snow-b: 95px;
+  --cd-snow-c: 140px;
+
+  --cd-flake-1: 2.3px;
+  --cd-flake-2: 1.8px;
+  --cd-flake-3: 1.4px;
+}
+
+/* =========================
+   Global snow overlay (works everywhere)
+   Uses body::before so it doesn't depend on page wrappers.
+========================= */
+body::before {
+  content: "";
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  opacity: var(--cd-snow-opacity);
+
+  background-image:
+    radial-gradient(circle, rgba(255,255,255,0.95) 0 var(--cd-flake-1), transparent calc(var(--cd-flake-1) + 1.2px)),
+    radial-gradient(circle, rgba(255,255,255,0.78) 0 var(--cd-flake-2), transparent calc(var(--cd-flake-2) + 1.1px)),
+    radial-gradient(circle, rgba(255,255,255,0.58) 0 var(--cd-flake-3), transparent calc(var(--cd-flake-3) + 1.0px));
+
+  background-size:
+    var(--cd-snow-a) var(--cd-snow-a),
+    var(--cd-snow-b) var(--cd-snow-b),
+    var(--cd-snow-c) var(--cd-snow-c);
+
+  background-position: 0 0, 60px 40px, 140px 90px;
+
+  animation: cdSnowBlow var(--cd-snow-speed) linear infinite;
+  will-change: transform;
+  filter: drop-shadow(0 6px 10px rgba(0,0,0,0.10));
+}
+
+@keyframes cdSnowBlow {
+  from { transform: translate3d(0, -200px, 0); }
+  to   { transform: translate3d(var(--cd-snow-wind), 200px, 0); }
+}
+
+/* Blizzard-only “gust/whiteout” layer */
+body[data-snow="blizzard"]::after {
+  content: "";
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 201;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(255,255,255,0.22), transparent 55%),
+    radial-gradient(circle at 70% 55%, rgba(255,255,255,0.16), transparent 60%),
+    linear-gradient(120deg, transparent 0%, rgba(255,255,255,0.12) 45%, transparent 70%);
+  animation: cdGust 1.05s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes cdGust {
+  0%, 100% { opacity: 0.35; transform: translateX(-18px); }
+  50%      { opacity: 0.78; transform: translateX(36px); }
+}
+
+/* =========================
+   Red/Green lights border
+========================= */
+.cd-dash-xmas {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.cd-dash-xmas::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  border-radius: 18px;
+
+  background:
+    /* TOP */
+    radial-gradient(circle at 12px 12px, rgba(255,60,60,0.98) 0 4px, transparent 5px)
+      0 0 / 44px 24px repeat-x,
+    radial-gradient(circle at 34px 12px, rgba(0,210,120,0.98) 0 4px, transparent 5px)
+      0 0 / 44px 24px repeat-x,
+    linear-gradient(rgba(35,20,40,0.35), rgba(35,20,40,0.35))
+      0 20px / 100% 2px no-repeat,
+
+    /* BOTTOM */
+    radial-gradient(circle at 12px calc(100% - 12px), rgba(255,60,60,0.92) 0 4px, transparent 5px)
+      0 100% / 44px 24px repeat-x,
+    radial-gradient(circle at 34px calc(100% - 12px), rgba(0,210,120,0.92) 0 4px, transparent 5px)
+      0 100% / 44px 24px repeat-x,
+    linear-gradient(rgba(35,20,40,0.30), rgba(35,20,40,0.30))
+      0 calc(100% - 20px) / 100% 2px no-repeat,
+
+    /* LEFT */
+    radial-gradient(circle at 12px 12px, rgba(255,60,60,0.92) 0 4px, transparent 5px)
+      0 0 / 24px 44px repeat-y,
+    radial-gradient(circle at 12px 34px, rgba(0,210,120,0.92) 0 4px, transparent 5px)
+      0 0 / 24px 44px repeat-y,
+    linear-gradient(rgba(35,20,40,0.30), rgba(35,20,40,0.30))
+      18px 0 / 2px 100% no-repeat,
+
+    /* RIGHT */
+    radial-gradient(circle at calc(100% - 12px) 12px, rgba(255,60,60,0.90) 0 4px, transparent 5px)
+      100% 0 / 24px 44px repeat-y,
+    radial-gradient(circle at calc(100% - 12px) 34px, rgba(0,210,120,0.90) 0 4px, transparent 5px)
+      100% 0 / 24px 44px repeat-y,
+    linear-gradient(rgba(35,20,40,0.30), rgba(35,20,40,0.30))
+      calc(100% - 18px) 0 / 2px 100% no-repeat;
+
+  opacity: 0.95;
+  animation: cdLightsPulse 1.7s ease-in-out infinite alternate;
+  filter: drop-shadow(0 8px 14px rgba(0,0,0,0.18));
+}
+
+@keyframes cdLightsPulse {
+  from { opacity: 0.80; }
+  to   { opacity: 1; }
+}
+
+.cd-dash-xmas .dashboard-inner,
+.cd-dash-xmas .content,
+.cd-dash-xmas main {
+  position: relative;
+  z-index: 1;
+  padding: 14px;
+}
+/* ===== Get Directions: autocomplete dropdown ===== */
+.cd-autocomplete-wrap {
+  position: relative;
+}
+
+.cd-autocomplete-dropdown {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 9999;               /* above buttons */
+  background: rgba(255,255,255,0.98);
+  border: 1px solid rgba(0,0,0,0.12);
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.14);
+  overflow: hidden;
+
+  /* keep it from getting too tall */
+  max-height: 260px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.cd-autocomplete-item {
+  width: 100%;
+  display: block;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  padding: 12px 12px;
+  cursor: pointer;
+  color: var(--cd-text, #1b1b1b);
+  line-height: 1.25;
+}
+
+.cd-autocomplete-item:hover {
+  background: rgba(0,0,0,0.04);
+}
+
+.cd-autocomplete-item:active {
+  background: rgba(0,0,0,0.08);
+}
+
+.cd-autocomplete-muted {
+  padding: 12px 12px;
+  font-size: 13px;
+  color: rgba(0,0,0,0.55);
+}

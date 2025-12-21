@@ -1,0 +1,17 @@
+/* src/App.css
+   ✅ Replace the default Vite template CSS with app-friendly root styles
+*/
+
+#root {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+}
+
+/* Optional: make sure body can show effects cleanly */
+html,
+body {
+  height: 100%;
+}
