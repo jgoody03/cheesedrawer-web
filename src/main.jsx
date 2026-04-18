@@ -5,7 +5,7 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-d
 
 import AppShell from "./layouts/AppShell.jsx";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
-import GroceriesShop from "./pages/GroceriesShop.jsx";
+
 import Login from "./pages/Login.jsx";
 import Dashboard from "./pages/Dashboard.jsx";
 import Recipes from "./pages/Recipes.jsx";
@@ -15,33 +15,30 @@ import AskAnything from "./pages/AskAnything.jsx";
 import Settings from "./pages/Settings.jsx";
 import Profile from "./pages/Profile.jsx";
 import Groceries from "./pages/Groceries";
+import GroceriesShop from "./pages/GroceriesShop.jsx";
+
+import ChristmasSongPlayer from "./pages/ChristmasSongPlayer.jsx";
 
 import "./index.css";
-import "./styles/christmas.css"; // ✅ import AFTER index.css
-// Register service worker ASAP (still safe for Vite/Firebase)
+
+// Register service worker (safe to keep)
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker
     .register("/service-worker.js")
     .then((reg) => {
-      // Optional: keep updated SWs applying quickly
       reg.update().catch(() => {});
     })
     .catch((err) => console.error("Service worker registration failed:", err));
 }
 
-try {
-  const savedSnow = localStorage.getItem("cd_snow_mode") || "cozy";
-  document.body.dataset.snow = savedSnow;
-} catch {}
-
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     <Router>
       <Routes>
-        {/* Public login route */}
+        {/* Public */}
         <Route path="/login" element={<Login />} />
 
-        {/* Private app routes – must be logged in */}
+        {/* Private */}
         <Route
           path="/"
           element={
@@ -54,12 +51,15 @@ ReactDOM.createRoot(document.getElementById("root")).render(
           <Route path="recipes" element={<Recipes />} />
           <Route path="inventory" element={<Inventory />} />
           <Route path="lists" element={<Lists />} />
-          <Route path="groceries" element={<Groceries />} /> {/* ✅ FIXED */}
+          <Route path="groceries" element={<Groceries />} />
+          <Route path="groceries/shop" element={<GroceriesShop />} />
           <Route path="ai" element={<AskAnything />} />
           <Route path="settings" element={<Settings />} />
           <Route path="profile" element={<Profile />} />
-          <Route path="groceries/shop" element={<GroceriesShop />} />
 
+          {/* Song player (keep old link + add a cleaner one) */}
+          <Route path="christmas-song" element={<ChristmasSongPlayer />} />
+          <Route path="song" element={<ChristmasSongPlayer />} />
         </Route>
 
         <Route path="*" element={<Navigate to="/" replace />} />
@@ -67,4 +67,3 @@ ReactDOM.createRoot(document.getElementById("root")).render(
     </Router>
   </React.StrictMode>
 );
-

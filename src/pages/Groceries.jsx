@@ -340,49 +340,57 @@ export default function Groceries() {
     }
   }
 
-  async function completeTrip() {
-    setError("");
-    if (!user) return;
-    if (items.length === 0) return;
+async function completeTrip() {
+  setError("");
+  if (!user) return;
+  if (items.length === 0) return;
 
-    const confirmed = window.confirm(
-      "Complete this grocery trip? This will save a summary and clear your list."
-    );
-    if (!confirmed) return;
+  const confirmed = window.confirm(
+    "Complete this grocery trip? This will save a summary and remove checked items. Unchecked items will stay for next time."
+  );
+  if (!confirmed) return;
 
-    try {
-      const historyRef = collection(db, "users", user.uid, "groceries", "main", "history");
+  try {
+    const historyRef = collection(db, "users", user.uid, "groceries", "main", "history");
 
-      const bought = items.filter((i) => i.checked).map((i) => ({
-        name: i.name,
-        category: i.category,
-      }));
+    const bought = items.filter((i) => i.checked).map((i) => ({
+      name: i.name,
+      category: i.category,
+    }));
 
-      const missed = items.filter((i) => !i.checked).map((i) => ({
-        name: i.name,
-        category: i.category,
-      }));
+    const missed = items.filter((i) => !i.checked).map((i) => ({
+      name: i.name,
+      category: i.category,
+    }));
 
-      await addDoc(historyRef, {
-        createdAt: serverTimestamp(),
-        completedAt: serverTimestamp(),
-        counts: { total: items.length, bought: bought.length, missed: missed.length },
-        bought,
-        missed,
-        items: items.map((i) => ({ name: i.name, category: i.category, checked: i.checked })),
-      });
+    await addDoc(historyRef, {
+      createdAt: serverTimestamp(),
+      completedAt: serverTimestamp(),
+      counts: { total: items.length, bought: bought.length, missed: missed.length },
+      bought,
+      missed,
+      items: items.map((i) => ({ name: i.name, category: i.category, checked: i.checked })),
+    });
 
-      const batch = writeBatch(db);
-      for (const it of items) {
-        const ref = doc(db, "users", user.uid, "groceries", "main", "items", it.id);
+    const batch = writeBatch(db);
+
+    // ✅ Delete only bought (checked) items
+    for (const it of items) {
+      const ref = doc(db, "users", user.uid, "groceries", "main", "items", it.id);
+      if (it.checked) {
         batch.delete(ref);
+      } else {
+        // ✅ Keep missed items but reset them to unchecked (they already are)
+        batch.update(ref, { checked: false, updatedAt: serverTimestamp() });
       }
-      await batch.commit();
-    } catch (err) {
-      console.error(err);
-      setError("Error completing trip.");
     }
+
+    await batch.commit();
+  } catch (err) {
+    console.error(err);
+    setError("Error completing trip.");
   }
+}
 
   // ✅ NEW: delete only the latest trip summary card
   async function clearLastTrip() {

@@ -1,5 +1,5 @@
 // src/pages/Login.jsx
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   signInWithEmailAndPassword,
@@ -8,7 +8,7 @@ import {
 import { auth } from "../firebase";
 import { FiMail, FiLock, FiLogIn, FiUserPlus } from "react-icons/fi";
 
-import "../styles/christmas.css";
+// ✅ Removed: import "../styles/christmas.css";
 
 export default function Login() {
   const navigate = useNavigate();
@@ -17,12 +17,6 @@ export default function Login() {
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-
-  // Optional: if you already use .theme-xmas elsewhere, keep it.
-  useEffect(() => {
-    document.body.classList.add("theme-xmas");
-    return () => document.body.classList.remove("theme-xmas");
-  }, []);
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -50,22 +44,29 @@ export default function Login() {
   }
 
   return (
-    // ✅ Christmas wrapper: snow overlay + login glow hooks
-    <div className="cd-xmas cd-login-xmas">
+    // ✅ Removed Christmas wrapper classes: cd-xmas cd-login-xmas
+    <div className="cd-login">
       <div className="auth-page">
-        {/* ✅ Column stack so logo is ABOVE the card */}
+        {/* Column stack so logo is ABOVE the card */}
         <div className="auth-stack">
-          {/* ✅ Add santa hat marker to the logo wrapper */}
-          <div className="login-logo-wrap cd-xmas-logo" aria-hidden="true">
-            {/* ✅ If your file is in /public, this path is correct */}
+          {/* ✅ Removed santa-hat marker class: cd-xmas-logo */}
+          <div className="login-logo-wrap" aria-hidden="true">
+            {/* Option A: Easter bunny logo (recommended) */}
             <img
               src="/cheesedrawer-logo1.png"
               alt="CheeseDrawer"
               className="login-logo"
             />
+
+            {/* Option B: Original logo (if you want to revert)
+            <img
+              src="/cheesedrawer-logo1.png"
+              alt="CheeseDrawer"
+              className="login-logo"
+            />
+            */}
           </div>
 
-          {/* ✅ auth-card gets holiday glow via .cd-login-xmas CSS */}
           <div className="auth-card">
             <div className="auth-brand">
               <div className="auth-pill">CheeseDrawer</div>

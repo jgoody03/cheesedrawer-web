@@ -21,7 +21,8 @@ function mapWeatherCode(code) {
 }
 
 function shortDayLabel(isoDate) {
-  const d = new Date(isoDate);
+  // Force local-midday to avoid timezone edge cases
+  const d = new Date(`${isoDate}T12:00:00`);
   return d.toLocaleDateString(undefined, { weekday: "short" });
 }
 
@@ -33,6 +34,12 @@ export default function WeatherWidget() {
   const [daily, setDaily] = useState([]); // [{ date, max, min, code }]
   const [error, setError] = useState(null);
   const [expanded, setExpanded] = useState(false);
+
+  // ✅ store last coords so we can link to full forecast reliably
+  const [coords, setCoords] = useState({
+    latitude: DEFAULT_LOCATION.latitude,
+    longitude: DEFAULT_LOCATION.longitude,
+  });
 
   useEffect(() => {
     let cancelled = false;
@@ -56,6 +63,8 @@ export default function WeatherWidget() {
 
         const data = await res.json();
         if (cancelled) return;
+
+        setCoords({ latitude: lat, longitude: lon });
 
         const current = data.current_weather || {};
         setCurrentTemp(current.temperature ?? null);
@@ -106,17 +115,21 @@ export default function WeatherWidget() {
   }, []);
 
   const currentMapped = useMemo(() => mapWeatherCode(currentCode), [currentCode]);
-  const currentLabel = currentMapped.label;
-  const currentIcon = currentMapped.icon;
-
-  const daysToShow = expanded ? daily : daily.slice(0, 6); // 6 looks nicer in a horizontal strip
+  const daysToShow = expanded ? daily : daily.slice(0, 6);
 
   const todayMax = daily?.[0]?.max;
   const todayMin = daily?.[0]?.min;
 
+  // ✅ NOAA full forecast link (stable)
+  function openFullForecast() {
+    const lat = Number(coords.latitude).toFixed(4);
+    const lon = Number(coords.longitude).toFixed(4);
+    const url = `https://forecast.weather.gov/MapClick.php?lat=${lat}&lon=${lon}`;
+    window.open(url, "_blank", "noopener,noreferrer");
+  }
+
   return (
     <div className="weather-card-body">
-      {/* Top: left info + right icon */}
       <div className="weather-top">
         <div className="weather-main">
           {loading ? (
@@ -136,14 +149,13 @@ export default function WeatherWidget() {
               <div className="weather-temp">
                 {currentTemp != null ? `${Math.round(currentTemp)}°` : "--"}
               </div>
-              <div className="weather-condition">{currentLabel}</div>
+              <div className="weather-condition">{currentMapped.label}</div>
               <div className="weather-location">{locationLabel}</div>
 
               {(todayMax != null || todayMin != null) && (
                 <div className="weather-meta">
                   Today:&nbsp;
-                  {todayMax != null ? `High ${Math.round(todayMax)}°` : "High —"}{" "}
-                  ·{" "}
+                  {todayMax != null ? `High ${Math.round(todayMax)}°` : "High —"} ·{" "}
                   {todayMin != null ? `Low ${Math.round(todayMin)}°` : "Low —"}
                 </div>
               )}
@@ -154,7 +166,7 @@ export default function WeatherWidget() {
         <div className="weather-icon-stack">
           <div className="weather-icon-circle" aria-hidden="true">
             <span className="weather-icon-emoji">
-              {loading || error ? "🌤️" : currentIcon}
+              {loading || error ? "🌤️" : currentMapped.icon}
             </span>
           </div>
 
@@ -166,10 +178,20 @@ export default function WeatherWidget() {
           >
             {expanded ? "Show less" : "7-day outlook"}
           </button>
+
+          {/* ✅ NEW: open full forecast */}
+          <button
+            type="button"
+            className="weather-toggle-btn"
+            onClick={openFullForecast}
+            disabled={loading || !!error}
+            title="Open full forecast in a new tab"
+          >
+            Full forecast
+          </button>
         </div>
       </div>
 
-      {/* Horizontal forecast strip */}
       {!loading && !error && daysToShow.length > 0 && (
         <div className="weather-forecast-strip" aria-label="Forecast">
           {daysToShow.map((d, idx) => {
@@ -196,11 +218,7 @@ export default function WeatherWidget() {
         </div>
       )}
 
-      {error && (
-        <p className="weather-note">
-          Weather is being shy right now. Try again in a bit.
-        </p>
-      )}
+      {error && <p className="weather-note">Weather is being shy right now. Try again in a bit.</p>}
     </div>
   );
 }

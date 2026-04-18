@@ -1,11 +1,15 @@
-import { useEffect, useMemo, useState } from "react";
+// src/components/GetDirectionsCard.jsx
+import { useEffect, useMemo, useRef, useState } from "react";
 import { FiNavigation, FiHome } from "react-icons/fi";
 
 const HOME_KEY = "cd_home_address";
 
 function isIOS() {
   const ua = navigator.userAgent || "";
-  return /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  return (
+    /iPad|iPhone|iPod/.test(ua) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)
+  );
 }
 
 function getCurrentPosition() {
@@ -17,6 +21,22 @@ function getCurrentPosition() {
       { enableHighAccuracy: true, timeout: 8000, maximumAge: 60000 }
     );
   });
+}
+
+// Small helper: compute a “box” around the user to keep results nearby
+function makeViewbox(lat, lng, miles = 60) {
+  // rough conversion: 1 deg lat ≈ 69 miles
+  const latDelta = miles / 69;
+  // lon delta shrinks by latitude
+  const lonDelta = miles / (69 * Math.cos((lat * Math.PI) / 180));
+
+  const left = lng - lonDelta;
+  const right = lng + lonDelta;
+  const top = lat + latDelta;
+  const bottom = lat - latDelta;
+
+  // nominatim wants: left,top,right,bottom
+  return `${left},${top},${right},${bottom}`;
 }
 
 export default function GetDirectionsCard() {
@@ -34,8 +54,53 @@ export default function GetDirectionsCard() {
   const [openSug, setOpenSug] = useState(false);
   const [loadingSug, setLoadingSug] = useState(false);
 
+  // Local bias
+  const [bias, setBias] = useState(null); // { lat, lng, countryCode? }
+  const biasLoadedRef = useRef(false);
+
   const query = useMemo(() => destination.trim(), [destination]);
 
+  // Grab location once (best effort) to bias suggestions locally
+  useEffect(() => {
+    if (biasLoadedRef.current) return;
+    biasLoadedRef.current = true;
+
+    (async () => {
+      try {
+        const { lat, lng } = await getCurrentPosition();
+
+        // Optional: ask Nominatim what country we’re in to restrict results
+        // (best effort; if it fails we still keep lat/lng bias)
+        let countryCode = "";
+        try {
+          const revUrl =
+            `https://nominatim.openstreetmap.org/reverse?format=json` +
+            `&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lng)}` +
+            `&zoom=10&addressdetails=1`;
+
+          const revRes = await fetch(revUrl, {
+            headers: { Accept: "application/json" },
+          });
+
+          if (revRes.ok) {
+            const rev = await revRes.json();
+            countryCode = rev?.address?.country_code
+              ? String(rev.address.country_code).toLowerCase()
+              : "";
+          }
+        } catch {
+          // ignore
+        }
+
+        setBias({ lat, lng, countryCode });
+      } catch {
+        // user denied geo or not available — we’ll just do global search
+        setBias(null);
+      }
+    })();
+  }, []);
+
+  // Autocomplete search
   useEffect(() => {
     if (!query || query.length < 3) {
       setSuggestions([]);
@@ -47,16 +112,38 @@ export default function GetDirectionsCard() {
     const t = setTimeout(async () => {
       try {
         setLoadingSug(true);
-        // OpenStreetMap Nominatim (simple, no key). Limit results for UI.
-        const url = `https://nominatim.openstreetmap.org/search?format=json&limit=6&addressdetails=1&q=${encodeURIComponent(
-          query
-        )}`;
+
+        // Base URL
+        let url =
+          `https://nominatim.openstreetmap.org/search?format=json` +
+          `&limit=6&addressdetails=1` +
+          `&q=${encodeURIComponent(query)}`;
+
+        // Prefer local language ordering/display if possible
+        // (browser locale; fallback to en-US)
+        const lang = navigator.language || "en-US";
+
+        // If we have a geo bias, keep results near the user
+        if (bias?.lat != null && bias?.lng != null) {
+          // Restrict results into a box around the user (prevents “other countries” results)
+          const vb = makeViewbox(bias.lat, bias.lng, 60);
+          url += `&viewbox=${encodeURIComponent(vb)}&bounded=1`;
+
+          // Optional: restrict to the detected country code (tightens results further)
+          if (bias.countryCode) {
+            url += `&countrycodes=${encodeURIComponent(bias.countryCode)}`;
+          }
+        } else {
+          // If no geo is available, you *can* optionally default to US:
+          // url += `&countrycodes=us`;
+          // I’m leaving it off to avoid wrong behavior for users outside the US.
+        }
 
         const res = await fetch(url, {
           signal: ac.signal,
           headers: {
-            // Some providers like a bit of identification
-            "Accept": "application/json",
+            Accept: "application/json",
+            "Accept-Language": lang,
           },
         });
 
@@ -78,13 +165,13 @@ export default function GetDirectionsCard() {
       } finally {
         setLoadingSug(false);
       }
-    }, 250); // debounce
+    }, 250);
 
     return () => {
       clearTimeout(t);
       ac.abort();
     };
-  }, [query]);
+  }, [query, bias]);
 
   function pickSuggestion(label) {
     setDestination(label);
@@ -104,7 +191,6 @@ export default function GetDirectionsCard() {
     const trimmed = (dest || "").trim();
     if (!trimmed) return;
 
-    // Try to get precise origin; fallback to Google’s auto-detect
     let origin = "";
     try {
       const { lat, lng } = await getCurrentPosition();
@@ -113,34 +199,31 @@ export default function GetDirectionsCard() {
       origin = "";
     }
 
-    // Web URL always works (if iOS allows leaving PWA)
-    const webUrl =
-      origin
-        ? `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(
+    const webUrl = origin
+      ? `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(
+          origin
+        )}&destination=${encodeURIComponent(trimmed)}`
+      : `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(trimmed)}`;
+
+    if (isIOS()) {
+      const appUrl = origin
+        ? `comgooglemaps://?saddr=${encodeURIComponent(
             origin
-          )}&destination=${encodeURIComponent(trimmed)}`
-        : `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(trimmed)}`;
+          )}&daddr=${encodeURIComponent(trimmed)}&directionsmode=driving`
+        : `comgooglemaps://?daddr=${encodeURIComponent(trimmed)}&directionsmode=driving`;
 
-    // iOS: try Google Maps app deep link first, then fallback to web
-if (isIOS()) {
-  const appUrl = origin
-    ? `comgooglemaps://?saddr=${encodeURIComponent(origin)}&daddr=${encodeURIComponent(trimmed)}&directionsmode=driving`
-    : `comgooglemaps://?daddr=${encodeURIComponent(trimmed)}&directionsmode=driving`;
+      const start = Date.now();
+      window.location.assign(appUrl);
 
-  const start = Date.now();
-  window.location.assign(appUrl);
+      setTimeout(() => {
+        if (document.visibilityState === "visible" && Date.now() - start < 2000) {
+          window.location.assign(webUrl);
+        }
+      }, 700);
 
-  setTimeout(() => {
-    // If we’re still visible after ~700ms, assume the app didn’t open
-    if (document.visibilityState === "visible" && Date.now() - start < 2000) {
-      window.location.assign(webUrl);
+      return;
     }
-  }, 700);
 
-  return;
-}
-
-    // Android/desktop: use assign (more reliable than window.open in some contexts)
     window.open(webUrl, "_blank", "noopener,noreferrer");
   }
 
@@ -158,41 +241,43 @@ if (isIOS()) {
         </div>
       </div>
 
-<div style={{ marginTop: 8 }} className="cd-autocomplete-wrap">
-  <input
-    type="text"
-    inputMode="text"
-    autoComplete="street-address"
-    placeholder="Start typing an address…"
-    className="cd-input"
-    value={destination}
-    onChange={(e) => setDestination(e.target.value)}
-    onFocus={() => suggestions.length && setOpenSug(true)}
-    onBlur={() => setTimeout(() => setOpenSug(false), 150)}
-  />
+      <div style={{ marginTop: 8 }} className="cd-autocomplete-wrap">
+        <input
+          type="text"
+          inputMode="text"
+          autoComplete="street-address"
+          placeholder="Start typing an address…"
+          className="cd-input"
+          value={destination}
+          onChange={(e) => setDestination(e.target.value)}
+          onFocus={() => suggestions.length && setOpenSug(true)}
+          onBlur={() => setTimeout(() => setOpenSug(false), 150)}
+        />
 
-{openSug && (
-  <div className="cd-autocomplete-dropdown">
-    {loadingSug && <div className="cd-autocomplete-muted">Searching…</div>}
+        {openSug && (
+          <div className="cd-autocomplete-dropdown">
+            {loadingSug && <div className="cd-autocomplete-muted">Searching…</div>}
 
-    {!loadingSug && suggestions.length > 0 && suggestions.map((s) => (
-      <button
-        key={s.id}
-        type="button"
-        className="cd-autocomplete-item"
-        onMouseDown={(e) => e.preventDefault()}
-        onClick={() => pickSuggestion(s.label)}
-      >
-        {s.label}
-      </button>
-    ))}
+            {!loadingSug &&
+              suggestions.length > 0 &&
+              suggestions.map((s) => (
+                <button
+                  key={s.id}
+                  type="button"
+                  className="cd-autocomplete-item"
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={() => pickSuggestion(s.label)}
+                >
+                  {s.label}
+                </button>
+              ))}
 
-    {!loadingSug && suggestions.length === 0 && (
-      <div className="cd-autocomplete-muted">No matches yet — keep typing.</div>
-    )}
-  </div>
-)}
-</div>
+            {!loadingSug && suggestions.length === 0 && (
+              <div className="cd-autocomplete-muted">No matches yet — keep typing.</div>
+            )}
+          </div>
+        )}
+      </div>
 
       <div style={{ display: "flex", gap: 8, marginTop: 10, flexWrap: "wrap" }}>
         <button
