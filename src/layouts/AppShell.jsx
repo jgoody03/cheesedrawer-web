@@ -1,8 +1,8 @@
-// src/layouts/AppShell.jsx
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import { Outlet, Link, useLocation, useNavigate } from "react-router-dom";
 import { onAuthStateChanged, signOut } from "firebase/auth";
 import { auth } from "../firebase";
+import { APP_CONFIG } from "../config/appConfig";
 
 export default function AppShell() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -11,12 +11,39 @@ export default function AppShell() {
   const location = useLocation();
   const navigate = useNavigate();
 
+  // 🧠 Detect active app from route
+  const activeApp = useMemo(() => {
+    if (location.pathname.startsWith("/bloomboard")) return APP_CONFIG.bloomboard;
+    if (location.pathname.startsWith("/northline")) return APP_CONFIG.northline;
+
+    return {
+      key: "cheesedrawer",
+      appName: "CheeseDrawer",
+      title: "Nicole's CheeseDrawer",
+      themeClass: "theme-spring",
+      homePath: "/dashboard",
+    };
+  }, [location.pathname]);
+
+  // 🎨 Apply theme dynamically
   useEffect(() => {
-    // Force Spring theme globally
-    document.body.classList.remove("theme-xmas");
-    document.body.classList.add("theme-spring");
-    return () => document.body.classList.remove("theme-spring");
-  }, []);
+    document.body.classList.remove(
+      "theme-xmas",
+      "theme-spring",
+      "theme-bloomboard",
+      "theme-northline"
+    );
+
+    if (activeApp.themeClass) {
+      document.body.classList.add(activeApp.themeClass);
+    }
+
+    return () => {
+      if (activeApp.themeClass) {
+        document.body.classList.remove(activeApp.themeClass);
+      }
+    };
+  }, [activeApp]);
 
   useEffect(() => {
     const unsub = onAuthStateChanged(auth, (u) => setUser(u));
@@ -42,112 +69,100 @@ export default function AppShell() {
     }
   }
 
+  // 🎯 Smart dashboard route per app
+  const dashboardPath =
+    activeApp.key === "bloomboard"
+      ? "/bloomboard"
+      : activeApp.key === "northline"
+      ? "/northline"
+      : "/dashboard";
+
   return (
-    <div className="app-shell">
-      {/* Header */}
-      <header
-        className="cd-header"
-        style={{
-          display: "flex",
-          flexDirection: "row",
-          alignItems: "center",
-          justifyContent: "space-between",
-          padding: "0.5rem 0.75rem",
-          background: "#fffdf6",
-          borderBottom: "1px solid rgba(0,0,0,0.06)",
-        }}
-      >
-        {/* Left */}
-        <div
-          className="cd-header-left"
-          style={{
-            display: "flex",
-            flexDirection: "row",
-            alignItems: "center",
-            gap: "0.75rem",
-            minWidth: 0,
-          }}
-        >
-          <button type="button" className="hamburger-btn" onClick={toggleSidebar} aria-label="Toggle menu">
+    <div className={`app-shell ${activeApp.key}`}>
+      {/* HEADER */}
+      <header className="cd-header">
+        <div className="cd-header-left">
+          <button className="hamburger-btn" onClick={toggleSidebar}>
             <span />
             <span />
             <span />
           </button>
 
-          <div
-            className="cd-brand"
-            style={{
-              display: "flex",
-              flexDirection: "row",
-              alignItems: "center",
-              gap: "0.5rem",
-            }}
-          >
-            <div
-              className="cd-logo"
-              style={{
-                width: "36px",
-                height: "36px",
-                borderRadius: "50%",
-                overflow: "hidden",
-                border: "2px solid #f6d88a",
-                background: "#fff",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                flexShrink: 0,
-              }}
-            >
+          <div className="cd-brand">
+            <div className="cd-logo">
               <img
-                src="/cheesedrawer-logo1.png"
-                alt="CheeseDrawer logo"
+                src={
+                  activeApp.key === "bloomboard"
+                    ? "/bloomboard-logo.png"
+                    : activeApp.key === "northline"
+                    ? "/northline-logo.png"
+                    : "/cheesedrawer-logo1.png"
+                }
+                alt="Logo"
                 className="cd-logo-img"
-                style={{
-                  width: "30px",
-                  height: "30px",
-                  borderRadius: "50%",
-                  objectFit: "cover",
-                  display: "block",
-                }}
               />
             </div>
 
-            <div className="cd-brand-text" style={{ display: "flex", flexDirection: "column", minWidth: 0 }}>
-              <span className="cd-title">Nicole&apos;s CheeseDrawer</span>
+            <div className="cd-brand-text">
+              <span className="cd-title">{activeApp.title}</span>
             </div>
           </div>
         </div>
 
-        {/* Right */}
-        <div className="cd-header-right" style={{ marginLeft: "auto", display: "flex", alignItems: "center" }}>
-          <button type="button" className="cd-logout" onClick={handleLogout}>
+        <div className="cd-header-right">
+          <button className="cd-logout" onClick={handleLogout}>
             Log out
           </button>
         </div>
       </header>
 
-      {/* Sidebar */}
-      <aside className={`app-sidebar ${sidebarOpen ? "app-sidebar-open" : ""}`} onClick={closeSidebar}>
+      {/* SIDEBAR */}
+      <aside
+        className={`app-sidebar ${sidebarOpen ? "app-sidebar-open" : ""}`}
+        onClick={closeSidebar}
+      >
         <div className="app-sidebar-inner" onClick={(e) => e.stopPropagation()}>
           <div className="app-sidebar-header">
-            <h2>CheeseDrawer</h2>
-            <p className="app-sidebar-subtitle">Little home base for your day</p>
+            <h2>{activeApp.appName}</h2>
+            <p className="app-sidebar-subtitle">
+              {activeApp.key === "bloomboard"
+                ? "Grow, plan, and stay organized"
+                : activeApp.key === "northline"
+                ? "Direction and momentum"
+                : "Little home base for your day"}
+            </p>
           </div>
 
           <nav className="app-sidebar-nav">
-            <NavItem to="/" label="Dashboard" location={location} onClick={closeSidebar} />
+            {/* 🎯 Dynamic dashboard */}
+            <NavItem
+              to={dashboardPath}
+              label="Dashboard"
+              location={location}
+              onClick={closeSidebar}
+            />
+
+            {/* Shared */}
             <NavItem to="/groceries" label="Groceries" location={location} onClick={closeSidebar} />
             <NavItem to="/lists" label="Lists" location={location} onClick={closeSidebar} />
-            <NavItem to="/recipes" label="Recipes" location={location} onClick={closeSidebar} />
-            <NavItem to="/inventory" label="Inventory" location={location} onClick={closeSidebar} />
-            <NavItem to="/ai" label="Ask Anything" location={location} onClick={closeSidebar} />
+
+            {/* Core (CheeseDrawer only for now) */}
+            {activeApp.key === "cheesedrawer" && (
+              <>
+                <NavItem to="/recipes" label="Recipes" location={location} onClick={closeSidebar} />
+                <NavItem to="/inventory" label="Inventory" location={location} onClick={closeSidebar} />
+                <NavItem to="/ai" label="Ask Anything" location={location} onClick={closeSidebar} />
+              </>
+            )}
+
+            {/* Global */}
             <NavItem to="/settings" label="Settings" location={location} onClick={closeSidebar} />
             <NavItem to="/profile" label="Profile" location={location} onClick={closeSidebar} />
           </nav>
         </div>
       </aside>
 
-      {/* Main */}
+      {/* MAIN */}
       <main className="app-main" onClick={closeSidebar}>
         <Outlet context={{ user }} />
       </main>
@@ -156,10 +171,17 @@ export default function AppShell() {
 }
 
 function NavItem({ to, label, location, onClick }) {
-  const isActive = to === "/" ? location.pathname === "/" : location.pathname.startsWith(to);
+  const isActive =
+    to === "/dashboard"
+      ? location.pathname === "/dashboard"
+      : location.pathname.startsWith(to);
 
   return (
-    <Link to={to} onClick={onClick} className={isActive ? "app-nav-link app-nav-link-active" : "app-nav-link"}>
+    <Link
+      to={to}
+      onClick={onClick}
+      className={isActive ? "app-nav-link app-nav-link-active" : "app-nav-link"}
+    >
       {label}
     </Link>
   );

@@ -1,0 +1,41 @@
+export const APP_CONFIG = {
+  cheesedrawer: {
+    key: "cheesedrawer",
+    appName: "CheeseDrawer",
+    title: "Nicole's CheeseDrawer",
+    subtitle: "Little home base for your day.",
+    themeClass: "theme-spring",
+    loginTitle: "Welcome to CheeseDrawer",
+    loginSubtitle: "Log in to your cozy kitchen companion.",
+    logoSrc: "/cheesedrawer-logo1.png",
+    homePath: "/",
+  },
+
+  bloomboard: {
+    key: "bloomboard",
+    appName: "BloomBoard",
+    title: "BloomBoard",
+    subtitle: "A calm place to grow, plan, and stay on track.",
+    themeClass: "theme-bloomboard",
+    heroMessage: "Let’s take today one step at a time.",
+    loginTitle: "Welcome to BloomBoard",
+    loginSubtitle: "A calm space for plans, goals, pets, and your next chapter.",
+    logoSrc: "/bloomboard-logo.png",
+    homePath: "/bloomboard",
+    modules: ["college", "teacher", "pets", "tasks", "goals", "dadJoke"],
+  },
+
+  northline: {
+    key: "northline",
+    appName: "Northline",
+    title: "Northline",
+    subtitle: "Direction, momentum, and your next move.",
+    themeClass: "theme-northline",
+    heroMessage: "Build your next move.",
+    loginTitle: "Welcome to Northline",
+    loginSubtitle: "Direction, momentum, and your next move.",
+    logoSrc: "/northline-logo.png",
+    homePath: "/northline",
+    modules: ["culinary", "sports", "cars", "music", "tasks", "goals", "dadJoke"],
+  },
+};

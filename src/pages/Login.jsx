@@ -7,7 +7,11 @@ import {
 } from "firebase/auth";
 import { auth } from "../firebase";
 import { FiMail, FiLock, FiLogIn, FiUserPlus } from "react-icons/fi";
+import BrandedLogin from "./BrandedLogin";
 
+export default function Login() {
+  return <BrandedLogin appKey="cheesedrawer" />;
+}
 // ✅ Removed: import "../styles/christmas.css";
 
 export default function Login() {

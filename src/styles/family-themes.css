@@ -1,0 +1,128 @@
+.theme-bloomboard {
+  --family-accent: #b38af5;
+  --family-accent-2: #8baf9b;
+  --family-bg: rgba(246, 243, 255, 0.9);
+}
+
+.theme-northline {
+  --family-accent: #0f172a;
+  --family-accent-2: #22c55e;
+  --family-bg: rgba(241, 245, 249, 0.92);
+}
+
+.family-dashboard .family-hero-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.family-dashboard .family-hero-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at top left, color-mix(in srgb, var(--family-accent) 18%, transparent), transparent 48%),
+    radial-gradient(circle at bottom right, color-mix(in srgb, var(--family-accent-2) 18%, transparent), transparent 48%);
+  pointer-events: none;
+}
+
+.family-app-kicker {
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.72;
+  margin-bottom: 4px;
+}
+
+.family-app-title {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: var(--family-accent);
+}
+
+.family-app-subtitle {
+  margin: 6px 0 0;
+  font-size: 0.98rem;
+  color: rgba(0, 0, 0, 0.72);
+}
+
+.dad-joke-trigger {
+  animation: dadJiggle 2.8s ease-in-out infinite;
+}
+
+.dad-joke-card {
+  margin-top: 10px;
+  padding: 14px;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.92);
+  border: 1px solid rgba(0,0,0,0.08);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+}
+
+.dad-joke-widget--bloomboard .dad-joke-card {
+  background: rgba(255, 250, 255, 0.96);
+  border-color: rgba(179, 138, 245, 0.22);
+}
+
+.dad-joke-widget--northline .dad-joke-card {
+  background: rgba(248, 250, 252, 0.98);
+  border-color: rgba(15, 23, 42, 0.14);
+}
+
+.dad-joke-gesture {
+  font-size: 1.4rem;
+  margin-bottom: 6px;
+  animation: dadPop 0.5s ease;
+}
+
+.dad-joke-text {
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.dad-joke-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+@keyframes dadJiggle {
+  0%, 100% { transform: rotate(0deg); }
+  4% { transform: rotate(-2deg); }
+  8% { transform: rotate(2deg); }
+  12% { transform: rotate(0deg); }
+}
+
+@keyframes dadPop {
+  0% { transform: scale(0.92); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.theme-bloomboard .auth-pill,
+.theme-bloomboard .branded-auth-card .auth-title {
+  color: #7c5ad8;
+}
+
+.theme-northline .auth-pill,
+.theme-northline .branded-auth-card .auth-title {
+  color: #0f172a;
+}
+
+.theme-bloomboard .login-logo {
+  filter: drop-shadow(0 14px 22px rgba(179, 138, 245, 0.22));
+}
+
+.theme-northline .login-logo {
+  filter: drop-shadow(0 14px 22px rgba(15, 23, 42, 0.18));
+}
+
+.theme-bloomboard .auth-card {
+  border: 1px solid rgba(179, 138, 245, 0.16);
+}
+
+.theme-northline .auth-card {
+  border: 1px solid rgba(15, 23, 42, 0.12);
+}
