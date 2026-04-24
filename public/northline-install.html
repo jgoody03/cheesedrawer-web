@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"
+    />
+
+    <title>Install Northline</title>
+
+    <link rel="manifest" href="/manifest-northline.webmanifest" />
+    <meta name="theme-color" content="#05070d" />
+    <meta name="mobile-web-app-capable" content="yes" />
+
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Northline" />
+    <meta name="format-detection" content="telephone=no" />
+
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/northline-180-ios.png" />
+    <link rel="icon" type="image/png" href="/icons/northline-192.png" />
+
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background:
+          radial-gradient(circle at 20% 20%, rgba(0, 255, 140, 0.12), transparent 40%),
+          radial-gradient(circle at 80% 0%, rgba(0, 180, 255, 0.12), transparent 40%),
+          linear-gradient(180deg, #05070d, #07101d 45%, #04060b);
+        color: white;
+        font-family: Arial, sans-serif;
+        text-align: center;
+        padding: 24px;
+      }
+
+      .card {
+        width: min(92vw, 420px);
+        background: rgba(11, 18, 32, 0.96);
+        color: #e6edf3;
+        border: 1px solid rgba(255,255,255,0.08);
+        border-radius: 24px;
+        padding: 24px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+      }
+
+      .logo {
+        width: 120px;
+        height: 120px;
+        object-fit: contain;
+        margin-bottom: 14px;
+      }
+
+      h1 {
+        margin: 0 0 8px;
+        font-size: 1.9rem;
+      }
+
+      p {
+        margin: 0 0 16px;
+        line-height: 1.45;
+        color: rgba(230,237,243,0.78);
+      }
+
+      .steps {
+        text-align: left;
+        margin: 16px 0 20px;
+        padding-left: 18px;
+        color: rgba(230,237,243,0.9);
+      }
+
+      .open-btn {
+        display: inline-block;
+        text-decoration: none;
+        background: linear-gradient(90deg, #22ff88, #00e0ff);
+        color: #04111a;
+        font-weight: 900;
+        border-radius: 14px;
+        padding: 12px 18px;
+      }
+
+      .small {
+        font-size: 0.88rem;
+        opacity: 0.7;
+        margin-top: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <img src="/icons/northline-192.png" alt="Northline" class="logo" />
+      <h1>Install Northline</h1>
+      <p>Add this to your home screen so it opens like its own app.</p>
+
+      <ol class="steps">
+        <li>Tap the browser share button</li>
+        <li>Choose <strong>Add to Home Screen</strong></li>
+        <li>Name it Northline if needed</li>
+      </ol>
+
+      <a class="open-btn" href="/northline/login">Open Northline</a>
+      <div class="small">After installing, use the new home screen icon.</div>
+    </div>
+  </body>
+</html>

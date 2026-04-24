@@ -1,5 +1,5 @@
-// src/components/MagicAssistant.jsx
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import { httpsCallable } from "firebase/functions";
 import { functions } from "../firebase";
 import { FiX, FiSend } from "react-icons/fi";
@@ -20,6 +20,7 @@ function safeReadLS(key) {
     return null;
   }
 }
+
 function safeWriteLS(key, val) {
   try {
     localStorage.setItem(key, val);
@@ -38,9 +39,38 @@ function modeLabel(mode) {
   return "Cozy";
 }
 
-function seededGreeting(mode) {
+function getBranding(pathname) {
+  if (pathname.startsWith("/bloomboard")) {
+    return {
+      title: "DriftLizrd Helper",
+      subtitle: "What’s up Soph? School, Jack, plans, chaos, whatever.",
+    };
+  }
+
+  if (pathname.startsWith("/northline")) {
+    return {
+      title: "Northline Helper",
+      subtitle: "Lock in. Questions, plans, golf, school, next move.",
+    };
+  }
+
+  return {
+    title: "CheeseDrawer Helper",
+    subtitle: "Ask about tonight, your list, or what to do with what you have.",
+  };
+}
+
+function seededGreeting(mode, pathname) {
+  if (pathname.startsWith("/bloomboard")) {
+    return "What’s up Soph? I’m here if you need help sorting through school, Jack, plans, or random life stuff.";
+  }
+
+  if (pathname.startsWith("/northline")) {
+    return "Yo Tripp. What’s the move? I can help with golf, school, plans, and whatever else is on deck.";
+  }
+
   if (mode === "roast") {
-    return "Alright bestie. Talk to me. (And yes… I *will* notice your 47 tabs.)";
+    return "Alright bestie. Talk to me. I will notice your 47 tabs.";
   }
   if (mode === "sassy") {
     return "Hey. I’m here. Give me the tea — lists, plans, groceries, chaos… whatever.";
@@ -48,61 +78,16 @@ function seededGreeting(mode) {
   return "Hey 🙂 What’s up? I can help with your lists, plans, groceries, or just a calmer game plan for today.";
 }
 
-function placeholderByMode(mode) {
-  if (mode === "roast") return "Ask me anything… (and don’t lie about the snacks).";
+function placeholderByMode(mode, pathname) {
+  if (pathname.startsWith("/bloomboard")) {
+    return "Ask about school, Jack, plans, PBSC, or anything else…";
+  }
+  if (pathname.startsWith("/northline")) {
+    return "Ask about golf, culinary school, music, plans, whatever…";
+  }
+  if (mode === "roast") return "Ask me anything…";
   if (mode === "sassy") return "Ask about tonight, groceries, or how to make life less annoying…";
   return "Ask about tonight’s plans, groceries, or just how to slow down…";
-}
-
-// Fun triggers (local-only) — can vary by mode
-function buildEasterEggs(mode) {
-  const base = [
-    {
-      match: (t) => t.includes("open the drawer"),
-      reply: "*drawer creaks open dramatically* …okay, what are we doing in here? 🧀",
-    },
-    {
-      match: (t) => t.includes("cheese me"),
-      reply: "You asked for it… 🧀 You’re lookin’ grate today.",
-    },
-    {
-      match: (t) => t.includes("what's up") || t.includes("whats up"),
-      reply: "Not much. Just vibing in the drawer. You good?",
-    },
-    {
-      match: (t) => t.includes("nicole override"),
-      reply: "🚫 Permission denied. Nicole is the final boss.",
-    },
-  ];
-
-  const sassy = [
-    {
-      match: (t) => t.includes("help"),
-      reply: "Okay okay. Deep breath. Tell me what’s *actually* stressing you out first.",
-    },
-  ];
-
-  const roast = [
-    {
-      match: (t) => t.includes("roast me"),
-      reply: "Okay but lovingly: you definitely have 47 open tabs right now.",
-    },
-    {
-      match: (t) => t.includes("i'm fine") || t.includes("im fine"),
-      reply: "That’s exactly what someone with a cluttered counter would say. What’s really up?",
-    },
-  ];
-
-  if (mode === "roast") return [...base, ...roast];
-  if (mode === "sassy") return [...base, ...sassy];
-  return base;
-}
-
-function getEasterEggReply(text, mode) {
-  const t = (text || "").toLowerCase().trim();
-  const eggs = buildEasterEggs(mode);
-  const hit = eggs.find((e) => e.match(t));
-  return hit ? hit.reply : null;
 }
 
 function loadSavedChat() {
@@ -111,7 +96,6 @@ function loadSavedChat() {
   try {
     const parsed = JSON.parse(raw);
     if (!Array.isArray(parsed)) return null;
-    // Keep it sane
     return parsed.slice(-40);
   } catch {
     return null;
@@ -119,14 +103,14 @@ function loadSavedChat() {
 }
 
 export default function MagicAssistant({ user, context }) {
+  const navigate = useNavigate();
+  const location = useLocation();
+
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
   const [sending, setSending] = useState(false);
-
-  // Track mode live (updates when Settings changes localStorage)
   const [assistantMode, setAssistantMode] = useState(() => getAssistantMode());
 
-  // Messages (persisted)
   const [messages, setMessages] = useState(() => {
     const saved = loadSavedChat();
     if (saved?.length) return saved;
@@ -135,26 +119,24 @@ export default function MagicAssistant({ user, context }) {
       {
         id: createId(),
         role: "assistant",
-        text: seededGreeting(getAssistantMode()),
+        text: seededGreeting(getAssistantMode(), window.location?.pathname || "/"),
       },
     ];
   });
 
-  const modeChip = useMemo(() => modeLabel(assistantMode), [assistantMode]);
-
-  // Autoscroll to bottom when messages change / panel opens
   const bottomRef = useRef(null);
+  const modeChip = useMemo(() => modeLabel(assistantMode), [assistantMode]);
+  const branding = useMemo(() => getBranding(location.pathname), [location.pathname]);
+
   useEffect(() => {
     if (!open) return;
     bottomRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
   }, [open, messages, sending]);
 
-  // Persist chat
   useEffect(() => {
     safeWriteLS(ASSISTANT_CHAT_KEY, JSON.stringify(messages.slice(-40)));
   }, [messages]);
 
-  // Listen for Settings changes (storage event works across tabs; we also refresh on open)
   useEffect(() => {
     function onStorage(e) {
       if (e.key === ASSISTANT_MODE_KEY) setAssistantMode(getAssistantMode());
@@ -164,7 +146,6 @@ export default function MagicAssistant({ user, context }) {
   }, []);
 
   function toggleOpen() {
-    // refresh mode on open so it always matches the latest Settings selection
     setAssistantMode(getAssistantMode());
     setOpen((prev) => !prev);
   }
@@ -178,32 +159,13 @@ export default function MagicAssistant({ user, context }) {
     const userText = input.trim();
     if (!userText) return;
 
-    // If not logged in, keep it friendly
     if (!user) {
       pushMessage("user", userText);
-      pushMessage(
-        "assistant",
-        assistantMode === "roast"
-          ? "I *could* help… if you’d log in first 😌 (I need your account to pull your lists and stuff.)"
-          : "I can help more once you’re logged in — I need your account to access lists, plans, groceries, etc."
-      );
+      pushMessage("assistant", "Log in first and I can help more.");
       setInput("");
       return;
     }
 
-    const modeNow = getAssistantMode();
-    setAssistantMode(modeNow);
-
-    // Easter eggs (local-only)
-    const egg = getEasterEggReply(userText, modeNow);
-    if (egg) {
-      pushMessage("user", userText);
-      pushMessage("assistant", egg);
-      setInput("");
-      return;
-    }
-
-    // Optimistic local update
     pushMessage("user", userText);
     setInput("");
     setSending(true);
@@ -211,51 +173,50 @@ export default function MagicAssistant({ user, context }) {
     try {
       const askAssistant = httpsCallable(functions, "cheeseDrawerAssistant");
 
-      const payload = {
+      const result = await askAssistant({
         userUid: user.uid,
         message: userText,
-        mode: modeNow,
+        mode: assistantMode,
         context: {
+          pathname: location.pathname,
+          appHint: location.pathname.startsWith("/bloomboard")
+            ? "bloomboard"
+            : location.pathname.startsWith("/northline")
+            ? "northline"
+            : "cheesedrawer",
           openTasksCount: context?.openTasksCount ?? null,
           eventsCount: context?.eventsCount ?? null,
           groceriesCount: context?.groceriesCount ?? null,
-          // (future) inventory summary fields can go here later
         },
-      };
-
-      const result = await askAssistant(payload);
+      });
 
       const replyText =
         result?.data?.reply ||
-        (modeNow === "roast"
-          ? "My brain returned a 404. Try again — and don’t act like you didn’t enjoy that."
-          : "I’m here and listening, but I didn’t get a clear reply back. Try again in a moment.");
+        "I’m here, but I didn’t get a clear reply back. Try again in a moment.";
 
       pushMessage("assistant", replyText);
     } catch (err) {
-      console.error("Error talking to cheeseDrawerAssistant:", err);
-      pushMessage(
-        "assistant",
-        modeNow === "roast"
-          ? "Ope. My brain tripped. Try again in a sec — I’ll pretend this never happened."
-          : "I ran into a little glitch trying to think that through. Try again in a moment or nudge me in a simpler way."
-      );
+      console.error("Error talking to assistant:", err);
+      pushMessage("assistant", "I hit a small glitch trying to answer that. Try again in a sec.");
     } finally {
       setSending(false);
     }
   }
 
   function clearChat() {
-    const modeNow = getAssistantMode();
-    setAssistantMode(modeNow);
-    const fresh = [{ id: createId(), role: "assistant", text: seededGreeting(modeNow) }];
+    const fresh = [
+      {
+        id: createId(),
+        role: "assistant",
+        text: seededGreeting(getAssistantMode(), location.pathname),
+      },
+    ];
     setMessages(fresh);
     safeWriteLS(ASSISTANT_CHAT_KEY, JSON.stringify(fresh));
   }
 
   return (
     <>
-      {/* Floating button */}
       <button
         type="button"
         className="assistant-fab"
@@ -264,13 +225,12 @@ export default function MagicAssistant({ user, context }) {
           e.stopPropagation();
           toggleOpen();
         }}
-        aria-label="Open CheeseDrawer helper"
+        aria-label="Open helper"
       >
-        <img src={assistantAvatar} alt="Open CheeseDrawer helper" className="assistant-fab-avatar" />
+        <img src={assistantAvatar} alt="Open helper" className="assistant-fab-avatar" />
         <span className="assistant-fab-dot" />
       </button>
 
-      {/* Overlay panel */}
       {open && (
         <div
           className="assistant-overlay"
@@ -284,7 +244,7 @@ export default function MagicAssistant({ user, context }) {
                 <div className="assistant-panel-cheese">🧀</div>
                 <div>
                   <div className="assistant-panel-title" style={{ display: "flex", gap: 8, alignItems: "center" }}>
-                    <span>CheeseDrawer Helper</span>
+                    <span>{branding.title}</span>
                     <span
                       style={{
                         fontSize: "0.72rem",
@@ -294,14 +254,11 @@ export default function MagicAssistant({ user, context }) {
                         color: "#4f277d",
                         border: "1px solid rgba(79, 39, 125, 0.15)",
                       }}
-                      title="Assistant vibe from Settings"
                     >
                       {modeChip}
                     </span>
                   </div>
-                  <div className="assistant-panel-subtitle">
-                    Ask about tonight, your list, or what to do with what you have.
-                  </div>
+                  <div className="assistant-panel-subtitle">{branding.subtitle}</div>
                 </div>
               </div>
 
@@ -309,10 +266,25 @@ export default function MagicAssistant({ user, context }) {
                 <button
                   type="button"
                   className="assistant-close-btn"
+                  onClick={() => {
+                    setOpen(false);
+const targetApp = location.pathname.startsWith("/bloomboard")
+  ? "bloomboard"
+  : location.pathname.startsWith("/northline")
+  ? "northline"
+  : "cheesedrawer";
+
+navigate(`/ai?app=${targetApp}`);                  }}
+                  title="Open full chat"
+                >
+                  Full Chat
+                </button>
+
+                <button
+                  type="button"
+                  className="assistant-close-btn"
                   onClick={clearChat}
-                  aria-label="Clear chat"
                   title="Clear chat"
-                  style={{ fontSize: "0.9rem", opacity: 0.85 }}
                 >
                   Reset
                 </button>
@@ -321,7 +293,6 @@ export default function MagicAssistant({ user, context }) {
                   type="button"
                   className="assistant-close-btn"
                   onClick={() => setOpen(false)}
-                  aria-label="Close assistant"
                   title="Close"
                 >
                   <FiX />
@@ -333,7 +304,7 @@ export default function MagicAssistant({ user, context }) {
               {messages.map((m) => {
                 const isAssistant = m.role === "assistant";
                 return (
-                  <div key={m.id} className={"assistant-message-row assistant-message-" + m.role}>
+                  <div key={m.id} className={`assistant-message-row assistant-message-${m.role}`}>
                     {isAssistant && (
                       <img src={assistantAvatar} alt="Assistant avatar" className="assistant-avatar" />
                     )}
@@ -355,7 +326,7 @@ export default function MagicAssistant({ user, context }) {
             <form className="assistant-input-row" onSubmit={handleSubmit}>
               <input
                 type="text"
-                placeholder={placeholderByMode(assistantMode)}
+                placeholder={placeholderByMode(assistantMode, location.pathname)}
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
               />

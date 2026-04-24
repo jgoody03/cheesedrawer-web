@@ -1,10 +1,9 @@
-// src/utils/appIdentity.js
 import { APP_CONFIG } from "../config/appConfig";
 
 const EMAIL_TO_APP = {
   "nicole@example.com": "cheesedrawer",
-  "sophie@example.com": "bloomboard",
-  "tripp@example.com": "northline",
+  "sophieg@gmail.com": "bloomboard",
+  "trippg@gmail.com": "northline",
 };
 
 export function getAppKeyForEmail(email) {

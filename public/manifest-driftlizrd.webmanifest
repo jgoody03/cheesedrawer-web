@@ -1,0 +1,37 @@
+{
+  "id": "/bloomboard/",
+  "name": "DriftLizrd",
+  "short_name": "DriftLizrd",
+  "description": "A weird little universe for plans, pets, school, and life.",
+  "start_url": "/bloomboard/login?source=a2hs",
+  "scope": "/bloomboard/",
+  "display": "standalone",
+  "background_color": "#12061a",
+  "theme_color": "#12061a",
+  "icons": [
+    {
+      "src": "/icons/driftlizrd-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/driftlizrd-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/driftlizrd-192-maskable.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icons/driftlizrd-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

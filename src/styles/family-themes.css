@@ -1,19 +1,81 @@
+/* =========================================================
+   Family Themes
+   DriftLizrd = loud, artsy, weird, expressive
+   Northline = dark, sharp, futuristic
+========================================================= */
+@import url('https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Space+Grotesk:wght@400;500;700;800&display=swap');
+/* ===== Theme tokens ===== */
 .theme-bloomboard {
-  --family-accent: #b38af5;
-  --family-accent-2: #8baf9b;
-  --family-bg: rgba(246, 243, 255, 0.9);
+  --family-accent: #ff4faf;
+  --family-accent-2: #b85eff;
+  --family-bg: #140818;
+  --family-surface: rgba(255, 249, 244, 0.96);
+  --family-surface-2: rgba(255, 255, 255, 0.86);
+  --family-border: rgba(255, 0, 140, 0.18);
+  --family-text: #24122f;
+  --family-muted: rgba(36, 18, 47, 0.68);
+  --family-hero-tint: rgba(255, 249, 244, 0.96);
 }
 
 .theme-northline {
-  --family-accent: #0f172a;
-  --family-accent-2: #22c55e;
-  --family-bg: rgba(241, 245, 249, 0.92);
+  --family-accent: #22ff88;
+  --family-accent-2: #00e0ff;
+  --family-bg: #06080f;
+  --family-surface: rgba(11, 18, 32, 0.94);
+  --family-surface-2: rgba(16, 24, 40, 0.92);
+  --family-border: rgba(255, 255, 255, 0.08);
+  --family-text: #e6edf3;
+  --family-muted: rgba(230, 237, 243, 0.66);
+  --family-hero-tint: rgba(10, 16, 28, 0.96);
 }
 
+/* ===== Page shell ===== */
+.family-dashboard {
+  position: relative;
+}
+
+.theme-bloomboard .dashboard-page.family-dashboard {
+  background:
+    radial-gradient(circle at 15% 10%, rgba(255, 0, 140, 0.10), transparent 35%),
+    radial-gradient(circle at 85% 15%, rgba(184, 94, 255, 0.10), transparent 35%),
+    radial-gradient(circle at 65% 80%, rgba(182, 255, 57, 0.08), transparent 30%),
+    var(--family-bg);
+  color: var(--family-text);
+}
+
+.theme-northline .dashboard-page.family-dashboard {
+  background:
+    radial-gradient(circle at 15% 10%, rgba(34, 255, 136, 0.08), transparent 32%),
+    radial-gradient(circle at 85% 18%, rgba(0, 224, 255, 0.07), transparent 32%),
+    linear-gradient(180deg, #06080f, #0a0f1c 45%, #06080f);
+  color: var(--family-text);
+}
+
+/* Optional subtle grid for Northline */
+.theme-northline .dashboard-page.family-dashboard::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  opacity: 0.18;
+  z-index: 0;
+}
+
+.family-dashboard > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== Hero card ===== */
 .family-dashboard .family-hero-card {
   position: relative;
   overflow: hidden;
-  border: 1px solid rgba(0, 0, 0, 0.08);
+  border: 1px solid var(--family-border);
+  background: var(--family-hero-tint);
 }
 
 .family-dashboard .family-hero-card::before {
@@ -24,6 +86,15 @@
     radial-gradient(circle at top left, color-mix(in srgb, var(--family-accent) 18%, transparent), transparent 48%),
     radial-gradient(circle at bottom right, color-mix(in srgb, var(--family-accent-2) 18%, transparent), transparent 48%);
   pointer-events: none;
+}
+
+.family-dashboard .family-hero-card::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--family-accent), var(--family-accent-2));
+  opacity: 0.95;
 }
 
 .family-app-kicker {
@@ -37,7 +108,7 @@
 
 .family-app-title {
   margin: 0;
-  font-size: 1.6rem;
+  font-size: 1.75rem;
   font-weight: 900;
   color: var(--family-accent);
 }
@@ -45,50 +116,803 @@
 .family-app-subtitle {
   margin: 6px 0 0;
   font-size: 0.98rem;
-  color: rgba(0, 0, 0, 0.72);
+  color: var(--family-muted);
+}
+
+.family-hero-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+/* ===== Module cards ===== */
+.theme-bloomboard .dashboard-card.cd-card {
+  background: var(--family-surface);
+  border-color: var(--family-border);
+}
+
+.theme-northline .dashboard-card.cd-card {
+  background: var(--family-surface);
+  border-color: var(--family-border);
+  box-shadow:
+    0 16px 34px rgba(0, 0, 0, 0.42),
+    0 0 0 1px rgba(255, 255, 255, 0.03);
+}
+
+.family-module-card {
+  position: relative;
+}
+
+.family-module-kicker {
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.68;
+  margin-bottom: 6px;
+}
+
+.family-module-title {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 900;
+  color: var(--family-text);
+}
+
+.family-module-copy {
+  margin: 8px 0 0;
+  line-height: 1.45;
+  color: var(--family-muted);
+}
+
+/* ===== Checklist / notes ===== */
+.family-checklist {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.family-checklist-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--family-surface-2);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.theme-northline .family-checklist-item {
+  background: rgba(15, 23, 42, 0.88);
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+.family-checklist-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  flex: 0 0 auto;
+  background: var(--family-accent);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--family-accent) 18%, transparent);
+}
+
+.family-checklist-text {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--family-text);
+}
+
+.family-note-list {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.family-note-item {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--family-surface-2);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  line-height: 1.45;
+  color: var(--family-text);
+}
+
+.theme-northline .family-note-item {
+  background: rgba(15, 23, 42, 0.88);
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+.family-note-item strong {
+  display: block;
+  margin-bottom: 2px;
+}
+
+/* ===== Dad Joke ===== */
+.dad-joke-widget {
+  position: relative;
+}
+
+.dad-joke-widget--compact {
+  display: inline-block;
 }
 
 .dad-joke-trigger {
-  animation: dadJiggle 2.8s ease-in-out infinite;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  animation: dadJiggle 3.2s ease-in-out infinite;
+}
+
+.dad-joke-trigger-icon {
+  display: inline-grid;
+  place-items: center;
 }
 
 .dad-joke-card {
   margin-top: 10px;
   padding: 14px;
   border-radius: 16px;
-  background: rgba(255,255,255,0.92);
-  border: 1px solid rgba(0,0,0,0.08);
-  box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.10);
+  animation: dadCardPop 220ms ease-out;
+}
+
+.dad-joke-widget--compact .dad-joke-card {
+  min-width: min(360px, calc(100vw - 64px));
+  max-width: 420px;
 }
 
 .dad-joke-widget--bloomboard .dad-joke-card {
-  background: rgba(255, 250, 255, 0.96);
-  border-color: rgba(179, 138, 245, 0.22);
+  background: rgba(255, 250, 255, 0.97);
+  border-color: rgba(255, 79, 175, 0.18);
 }
 
 .dad-joke-widget--northline .dad-joke-card {
-  background: rgba(248, 250, 252, 0.98);
-  border-color: rgba(15, 23, 42, 0.14);
+  background: rgba(11, 18, 32, 0.98);
+  border-color: rgba(34, 255, 136, 0.18);
+  box-shadow:
+    0 16px 30px rgba(0, 0, 0, 0.45),
+    0 0 18px rgba(34, 255, 136, 0.08);
+}
+
+.dad-joke-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.dad-joke-badge {
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.72;
+  color: inherit;
 }
 
 .dad-joke-gesture {
-  font-size: 1.4rem;
-  margin-bottom: 6px;
-  animation: dadPop 0.5s ease;
+  font-size: 1.45rem;
+  animation: dadPop 0.45s ease;
 }
 
 .dad-joke-text {
-  font-weight: 700;
-  line-height: 1.45;
+  margin-top: 10px;
+  font-weight: 800;
+  line-height: 1.5;
+  color: inherit;
+}
+
+.dad-joke-reaction-row {
+  margin-top: 8px;
+}
+
+.dad-joke-reaction {
+  font-size: 0.84rem;
+  opacity: 0.72;
 }
 
 .dad-joke-actions {
   display: flex;
   gap: 8px;
-  margin-top: 10px;
+  margin-top: 12px;
   flex-wrap: wrap;
 }
 
+.theme-northline .dad-joke-widget,
+.theme-northline .dad-joke-card,
+.theme-northline .dad-joke-text,
+.theme-northline .dad-joke-badge,
+.theme-northline .dad-joke-reaction {
+  color: var(--family-text);
+}
+
+/* =========================================================
+   Shared branded login scaffold
+========================================================= */
+
+.branded-auth-page {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.branded-auth-stack {
+  position: relative;
+  z-index: 1;
+}
+
+.branded-login-logo-wrap {
+  position: relative;
+  z-index: 4;
+}
+
+.branded-login-logo {
+  position: relative;
+  z-index: 4;
+}
+
+.branded-auth-card {
+  position: relative;
+  z-index: 5;
+}
+
+.branded-auth-brand {
+  position: relative;
+}
+
+.branded-auth-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.7;
+  margin-top: 0.4rem;
+}
+
+.branded-auth-title {
+  margin-top: 0.45rem;
+}
+
+.branded-auth-subtitle {
+  margin-top: 0.35rem;
+}
+
+.branded-auth-microcopy {
+  margin: 0.5rem 0 0;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  opacity: 0.82;
+}
+
+.branded-auth-form {
+  margin-top: 1rem;
+}
+
+.branded-auth-submit {
+  margin-top: 0.25rem;
+}
+
+.branded-auth-switch {
+  margin-top: 1rem;
+}
+
+/* =========================================================
+   DriftLizrd login
+========================================================= */
+
+.theme-bloomboard.branded-login {
+  position: relative;
+}
+
+.theme-bloomboard.branded-login .auth-page {
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255, 0, 140, 0.25), transparent 35%),
+    radial-gradient(circle at 80% 10%, rgba(180, 0, 255, 0.22), transparent 35%),
+    radial-gradient(circle at 50% 90%, rgba(150, 255, 0, 0.15), transparent 40%),
+    linear-gradient(135deg, #0f0514, #1a0824, #12061a);
+}
+
+.theme-bloomboard .branded-auth-stack {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120px 20px 40px;
+}
+
+/* Decorative scene stays clipped so the logo image canvas cannot spill visually */
+.theme-bloomboard .branded-login-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Main top logo */
+.theme-bloomboard .dl-logo {
+  position: absolute;
+  top: 34px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(300px, 64vw);
+  max-height: 175px;
+  object-fit: contain;
+  object-position: top center;
+  z-index: 7;
+  pointer-events: none;
+  filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.35));
+}
+/* Decorative assets */
+.theme-bloomboard .dl-lizard {
+  position: absolute;
+  right: 5%;
+  top: 19%;
+  width: min(110px, 24vw);
+  transform: rotate(8deg);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.theme-bloomboard .dl-splat {
+  position: absolute;
+  width: min(140px, 28vw);
+  opacity: 0.9;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.theme-bloomboard .dl-splat-1 {
+  top: 65%;
+  left: 10%;
+  transform: rotate(-18deg);
+}
+
+.theme-bloomboard .dl-splat-2 {
+  top: 12%;
+  right: 12%;
+  transform: rotate(12deg);
+}
+
+.theme-bloomboard .dl-sticker {
+  position: absolute;
+  width: min(70px, 16vw);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.theme-bloomboard .dl-star {
+  top: 22%;
+  left: 6%;
+}
+
+.theme-bloomboard .dl-skull {
+  bottom: 18%;
+  right: 8%;
+}
+
+.theme-bloomboard .dl-heart {
+  bottom: 10%;
+  left: 18%;
+}
+
+/* Card */
+.theme-bloomboard .auth-card,
+.theme-bloomboard .branded-auth-card {
+  position: relative;
+  z-index: 5;
+}
+
+.theme-bloomboard .branded-auth-card--bloomboard {
+  background: rgba(255, 249, 244, 0.995);
+  border: 2px solid rgba(255, 0, 140, 0.22);
+  box-shadow:
+    0 25px 50px rgba(0, 0, 0, 0.32),
+    0 0 0 4px rgba(255, 255, 255, 0.18);
+  isolation: isolate;
+  transform: none;
+}
+
+.theme-bloomboard .branded-auth-card--bloomboard::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border: 2px dashed rgba(255, 87, 184, 0.14);
+  border-radius: 1.15rem;
+  pointer-events: none;
+}
+
+.theme-bloomboard .auth-pill,
+.theme-bloomboard .branded-auth-pill {
+  background: linear-gradient(90deg, #ff68c3, #b85eff);
+  color: #fff;
+}
+
+.theme-bloomboard .branded-auth-eyebrow {
+  color: #ff4faf;
+}
+
+.theme-bloomboard .branded-auth-title {
+  color: #24122f;
+  text-shadow: none;
+}
+
+.theme-bloomboard .branded-auth-subtitle,
+.theme-bloomboard .branded-auth-microcopy,
+.theme-bloomboard .auth-field span {
+  color: rgba(36, 18, 47, 0.82);
+}
+
+.theme-bloomboard .auth-input-with-icon {
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(184, 94, 255, 0.16);
+}
+
+.theme-bloomboard .auth-input-with-icon:focus-within {
+  box-shadow: 0 0 0 4px rgba(255, 87, 184, 0.10);
+}
+
+.theme-bloomboard .branded-auth-submit {
+  background: linear-gradient(90deg, #ff00aa, #ff7a00, #b6ff00);
+  color: #140818;
+  font-weight: 900;
+}
+
+.theme-bloomboard .branded-auth-submit:hover {
+  filter: brightness(1.02);
+}
+
+.theme-bloomboard .auth-link-btn {
+  color: #b135ff;
+  font-weight: 800;
+}
+
+/* =========================================================
+   Northline login
+========================================================= */
+
+.theme-northline .auth-page {
+  background:
+    radial-gradient(circle at 15% 12%, rgba(34, 255, 136, 0.08), transparent 35%),
+    radial-gradient(circle at 85% 10%, rgba(0, 224, 255, 0.06), transparent 35%),
+    linear-gradient(180deg, #06080f, #0a0f1c 55%, #06080f);
+}
+
+.theme-northline .auth-pill,
+.theme-northline .branded-auth-card .auth-title {
+  color: #dff7ec;
+}
+
+.theme-northline .auth-subtitle,
+.theme-northline .auth-card p,
+.theme-northline .auth-card span,
+.theme-northline .auth-field span {
+  color: rgba(230, 237, 243, 0.82);
+}
+
+.theme-northline .auth-card {
+  background: rgba(11, 18, 32, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 22px 46px rgba(0, 0, 0, 0.52),
+    0 0 24px rgba(34, 255, 136, 0.06);
+}
+
+.theme-northline .auth-input-with-icon {
+  background: rgba(15, 23, 42, 0.92);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.theme-northline .auth-input-with-icon input {
+  color: #e6edf3;
+}
+
+.theme-northline .auth-input-with-icon input::placeholder {
+  color: rgba(230, 237, 243, 0.42);
+}
+
+.theme-northline .auth-input-icon {
+  color: rgba(230, 237, 243, 0.7);
+}
+
+.theme-northline .login-logo {
+  filter:
+    drop-shadow(0 10px 20px rgba(0, 0, 0, 0.48))
+    drop-shadow(0 0 10px rgba(34, 255, 136, 0.14));
+}
+
+.theme-northline.branded-login .auth-page {
+  background:
+    radial-gradient(circle at 18% 14%, rgba(34, 255, 136, 0.10), transparent 28%),
+    radial-gradient(circle at 82% 18%, rgba(0, 224, 255, 0.08), transparent 28%),
+    linear-gradient(180deg, #05070d 0%, #07101d 44%, #04060b 100%);
+}
+
+.theme-northline .branded-auth-card--northline {
+  background: linear-gradient(180deg, rgba(9, 14, 24, 0.96), rgba(13, 20, 34, 0.96));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 28px 60px rgba(0, 0, 0, 0.48),
+    0 0 18px rgba(34, 255, 136, 0.06);
+  backdrop-filter: blur(12px);
+}
+
+.theme-northline .branded-auth-card--northline::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    linear-gradient(90deg, transparent, rgba(34, 255, 136, 0.08), transparent);
+  pointer-events: none;
+  opacity: 0.75;
+}
+
+.theme-northline .branded-auth-pill {
+  background: linear-gradient(90deg, #0f172a, #0b2231);
+  color: #dff7ec;
+  border: 1px solid rgba(34, 255, 136, 0.18);
+}
+
+.theme-northline .branded-auth-eyebrow {
+  color: #7effbb;
+}
+
+.theme-northline .branded-auth-title {
+  color: #ebf4ff;
+  letter-spacing: 0.02em;
+}
+
+.theme-northline .branded-auth-subtitle,
+.theme-northline .branded-auth-microcopy,
+.theme-northline .auth-field span {
+  color: rgba(230, 237, 243, 0.82);
+}
+
+.theme-northline .auth-input-with-icon {
+  background: rgba(10, 16, 28, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.theme-northline .auth-input-icon {
+  color: rgba(126, 255, 187, 0.78);
+}
+
+.theme-northline .auth-input-with-icon:focus-within {
+  box-shadow: 0 0 0 4px rgba(0, 224, 255, 0.08);
+}
+
+.theme-northline .branded-auth-submit {
+  background: linear-gradient(90deg, #22ff88, #00e0ff);
+  color: #04111a;
+  font-weight: 900;
+}
+
+.theme-northline .branded-auth-submit:hover {
+  filter: brightness(1.02);
+}
+
+.theme-northline .auth-link-btn {
+  color: #7effbb;
+  font-weight: 800;
+}
+
+/* Northline scene */
+.nl-grid,
+.nl-glow,
+.nl-hud-line,
+.nl-chip {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.nl-grid {
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 42px 42px;
+  opacity: 0.14;
+}
+
+.nl-glow {
+  border-radius: 999px;
+  filter: blur(30px);
+}
+
+.nl-glow-1 {
+  width: 180px;
+  height: 180px;
+  top: 8%;
+  left: 8%;
+  background: rgba(34, 255, 136, 0.16);
+}
+
+.nl-glow-2 {
+  width: 220px;
+  height: 220px;
+  right: 4%;
+  bottom: 10%;
+  background: rgba(0, 224, 255, 0.14);
+}
+
+.nl-hud-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(126, 255, 187, 0.32), transparent);
+}
+
+.nl-hud-line-1 {
+  top: 18%;
+  left: 8%;
+  width: 180px;
+}
+
+.nl-hud-line-2 {
+  bottom: 18%;
+  right: 8%;
+  width: 220px;
+}
+
+.nl-chip {
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(126, 255, 187, 0.82);
+  border: 1px solid rgba(126, 255, 187, 0.18);
+  background: rgba(7, 16, 29, 0.72);
+  border-radius: 999px;
+  padding: 0.28rem 0.6rem;
+}
+
+.nl-chip-1 {
+  top: 14%;
+  right: 10%;
+}
+
+.nl-chip-2 {
+  bottom: 24%;
+  left: 10%;
+}
+
+.nl-chip-3 {
+  bottom: 14%;
+  right: 12%;
+}
+/* ===== DriftLizrd login card polish ===== */
+
+.theme-bloomboard .branded-auth-card--bloomboard {
+  background: rgba(255, 248, 242, 0.985);
+  border: 2px solid rgba(255, 79, 175, 0.24);
+  box-shadow:
+    0 24px 44px rgba(0, 0, 0, 0.28),
+    0 0 0 4px rgba(255, 255, 255, 0.14);
+  border-radius: 24px;
+}
+
+.theme-bloomboard .branded-auth-pill {
+  background: linear-gradient(90deg, #ff4faf, #b85eff);
+  color: #fff;
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.theme-bloomboard .branded-auth-eyebrow {
+  color: #ff4faf;
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+}
+
+.theme-bloomboard .branded-auth-title {
+  font-family: "Permanent Marker", cursive;
+  color: #201022;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  line-height: 1.05;
+  margin-top: 0.5rem;
+  margin-bottom: 0.35rem;
+}
+
+.theme-bloomboard .branded-auth-subtitle {
+  color: #3a1d3d;
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.theme-bloomboard .branded-auth-microcopy,
+.theme-bloomboard .auth-field span,
+.theme-bloomboard .auth-switch,
+.theme-bloomboard .auth-switch span {
+  color: rgba(43, 16, 46, 0.78);
+  font-family: "Space Grotesk", system-ui, sans-serif;
+}
+
+.theme-bloomboard .auth-input-with-icon {
+  background: rgba(255, 255, 255, 0.96);
+  border: 1.5px solid rgba(184, 94, 255, 0.16);
+  border-radius: 16px;
+}
+
+.theme-bloomboard .auth-input-with-icon input {
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  color: #24122f;
+  font-weight: 500;
+}
+
+.theme-bloomboard .auth-input-with-icon input::placeholder {
+  color: rgba(58, 29, 61, 0.42);
+}
+
+.theme-bloomboard .auth-input-icon {
+  color: #b85eff;
+}
+
+.theme-bloomboard .auth-input-with-icon:focus-within {
+  border-color: rgba(255, 79, 175, 0.42);
+  box-shadow: 0 0 0 4px rgba(255, 79, 175, 0.10);
+}
+
+.theme-bloomboard .branded-auth-submit {
+  background: linear-gradient(90deg, #ff4faf, #ff7a00, #b6ff00);
+  color: #180a1b;
+  border: none;
+  border-radius: 16px;
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  box-shadow: 0 12px 24px rgba(255, 79, 175, 0.18);
+}
+
+.theme-bloomboard .branded-auth-submit:hover {
+  filter: brightness(1.02) saturate(1.04);
+  transform: translateY(-1px);
+}
+
+.theme-bloomboard .auth-link-btn {
+  color: #a82cff;
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-weight: 800;
+}
+/* ===== Northline login card polish ===== */
+
+.theme-northline .branded-auth-title {
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-size: clamp(2rem, 4vw, 2.7rem);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.theme-northline .branded-auth-subtitle,
+.theme-northline .branded-auth-microcopy,
+.theme-northline .auth-field span,
+.theme-northline .auth-switch,
+.theme-northline .auth-switch span,
+.theme-northline .auth-input-with-icon input {
+  font-family: "Space Grotesk", system-ui, sans-serif;
+}
+
+.theme-northline .branded-auth-submit {
+  background: linear-gradient(90deg, #22ff88, #00e0ff);
+  color: #04111a;
+  border-radius: 14px;
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+}
+/* ===== Animations ===== */
 @keyframes dadJiggle {
   0%, 100% { transform: rotate(0deg); }
   4% { transform: rotate(-2deg); }
@@ -101,28 +925,2560 @@
   100% { transform: scale(1); opacity: 1; }
 }
 
-.theme-bloomboard .auth-pill,
-.theme-bloomboard .branded-auth-card .auth-title {
-  color: #7c5ad8;
+@keyframes dadCardPop {
+  0% {
+    transform: translateY(6px) scale(0.98);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
 }
 
-.theme-northline .auth-pill,
-.theme-northline .branded-auth-card .auth-title {
-  color: #0f172a;
+/* ===== Responsive cleanup ===== */
+@media (max-width: 640px) {
+  .nl-chip {
+    transform: scale(0.92);
+  }
+
+  .nl-hud-line-1,
+  .nl-hud-line-2 {
+    opacity: 0.65;
+  }
+
+.theme-bloomboard .dl-logo {
+    top: 24px;
+    width: min(250px, 72vw);
+    max-height: 150px;
+  }
+
+  .theme-bloomboard .dl-lizard {
+    top: 17%;
+    right: 4%;
+    width: min(90px, 22vw);
+  }
+
+  .theme-bloomboard .dl-skull {
+    bottom: 14%;
+    right: 4%;
+  }
+
+  .theme-bloomboard .dl-heart {
+    bottom: 8%;
+    left: 10%;
+  }
+
+  .theme-bloomboard .branded-auth-stack {
+    padding-top: 100px;
+  }
 }
 
-.theme-bloomboard .login-logo {
-  filter: drop-shadow(0 14px 22px rgba(179, 138, 245, 0.22));
+/* =========================================================
+   Dashboard first-pass polish
+========================================================= */
+
+.driftlizrd-dashboard .drift-hero-card {
+  background:
+    radial-gradient(circle at top left, rgba(255, 79, 175, 0.18), transparent 40%),
+    radial-gradient(circle at bottom right, rgba(182, 255, 57, 0.14), transparent 38%),
+    rgba(255, 247, 243, 0.96);
+  border: 1px solid rgba(255, 79, 175, 0.16);
 }
 
-.theme-northline .login-logo {
-  filter: drop-shadow(0 14px 22px rgba(15, 23, 42, 0.18));
+.driftlizrd-dashboard .drift-hero-topline {
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #ff4faf;
+  margin-bottom: 6px;
 }
 
-.theme-bloomboard .auth-card {
-  border: 1px solid rgba(179, 138, 245, 0.16);
+.driftlizrd-dashboard .drift-app-title {
+  color: #24122f;
 }
 
-.theme-northline .auth-card {
-  border: 1px solid rgba(15, 23, 42, 0.12);
+.driftlizrd-dashboard .drift-app-subtitle {
+  color: rgba(36, 18, 47, 0.76);
+}
+
+.driftlizrd-dashboard .drift-btn-primary {
+  background: linear-gradient(90deg, #ff4faf, #ff7a00, #b6ff00);
+  color: #180a1b;
+  border: none;
+  font-weight: 900;
+}
+
+.driftlizrd-dashboard .drift-btn-secondary {
+  background: rgba(255, 255, 255, 0.78);
+  color: #2d1231;
+  border: 1px solid rgba(255, 79, 175, 0.14);
+  font-weight: 800;
+}
+
+.driftlizrd-dashboard .drift-hero-stickers {
+  display: flex;
+  gap: 12px;
+  margin-top: 14px;
+  font-size: 1.1rem;
+  opacity: 0.9;
+}
+
+.driftlizrd-dashboard .drift-card-spotlight,
+.driftlizrd-dashboard .drift-card-chat {
+  background: rgba(255, 249, 244, 0.98);
+}
+
+.drift-mini-banner,
+.drift-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-weight: 900;
+  color: #2a1230;
+}
+
+.drift-mini-banner {
+  margin-bottom: 10px;
+}
+
+.drift-quick-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.drift-link-tile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: flex-start;
+  border-radius: 16px;
+  padding: 12px 14px;
+  background: rgba(255, 255, 255, 0.84);
+  border: 1px solid rgba(255, 79, 175, 0.12);
+  font-weight: 800;
+  color: #2d1231;
+}
+
+.family-join-form {
+  display: grid;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.family-join-form input {
+  width: 100%;
+}
+
+/* Northline */
+.northline-dashboard .north-hero-card {
+  background:
+    radial-gradient(circle at top left, rgba(34, 255, 136, 0.12), transparent 40%),
+    radial-gradient(circle at bottom right, rgba(0, 224, 255, 0.12), transparent 36%),
+    rgba(10, 16, 28, 0.98);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.northline-dashboard .north-hero-topline {
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #7effbb;
+  margin-bottom: 6px;
+}
+
+.northline-dashboard .north-app-title,
+.northline-dashboard .north-app-subtitle,
+.northline-dashboard .family-module-title,
+.northline-dashboard .family-module-copy,
+.northline-dashboard .family-checklist-text,
+.northline-dashboard .family-note-item,
+.northline-dashboard .family-module-kicker {
+  color: #e6edf3;
+}
+
+.northline-dashboard .north-app-subtitle,
+.northline-dashboard .family-module-copy {
+  opacity: 0.82;
+}
+
+.northline-dashboard .dashboard-card.cd-card {
+  background: rgba(11, 18, 32, 0.94);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.northline-dashboard .family-note-item,
+.northline-dashboard .family-checklist-item {
+  background: rgba(15, 23, 42, 0.88);
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+.northline-dashboard .north-btn-primary {
+  background: linear-gradient(90deg, #22ff88, #00e0ff);
+  color: #04111a;
+  border: none;
+  font-weight: 900;
+}
+
+.northline-dashboard .north-btn-secondary {
+  background: rgba(255, 255, 255, 0.03);
+  color: #e6edf3;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-weight: 800;
+}
+
+.northline-dashboard .north-mini-banner,
+.northline-dashboard .north-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-weight: 900;
+  color: #e6edf3;
+}
+
+.northline-dashboard .north-mini-banner {
+  margin-bottom: 10px;
+}
+
+.northline-dashboard .north-quick-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.northline-dashboard .north-link-tile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: flex-start;
+  border-radius: 16px;
+  padding: 12px 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-weight: 800;
+  color: #e6edf3;
+}
+
+.northline-dashboard .north-card-spotlight,
+.northline-dashboard .north-card-chat {
+  background: rgba(11, 18, 32, 0.96);
+}
+
+.northline-dashboard .north-join-form input {
+  background: rgba(15, 23, 42, 0.92);
+  color: #e6edf3;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+@media (max-width: 640px) {
+  .driftlizrd-dashboard .drift-quick-links,
+  .northline-dashboard .north-quick-links {
+    grid-template-columns: 1fr;
+  }
+}
+/* ===== App shell logo safety fix ===== */
+
+.cd-header .cd-logo,
+.app-shell .cd-logo,
+.app-sidebar .cd-logo {
+  width: 36px !important;
+  height: 36px !important;
+  min-width: 36px !important;
+  min-height: 36px !important;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cd-header .cd-logo-img,
+.app-shell .cd-logo-img,
+.app-sidebar .cd-logo-img {
+  width: 30px !important;
+  height: 30px !important;
+  max-width: 30px !important;
+  max-height: 30px !important;
+  object-fit: contain !important;
+  display: block;
+}
+
+/* In case a generic img/logo rule is stretching logos on dashboard pages */
+.family-dashboard img.cd-logo-img,
+.dashboard-page img.cd-logo-img,
+.app-shell img.cd-logo-img {
+  width: 30px !important;
+  height: 30px !important;
+  max-width: 30px !important;
+  max-height: 30px !important;
+}
+
+/* ===== FULL APP BACKGROUND FIX ===== */
+
+/* Make the entire app inherit theme background */
+.theme-bloomboard,
+.theme-bloomboard .app-shell,
+.theme-bloomboard .dashboard-inner {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255, 0, 140, 0.18), transparent 35%),
+    radial-gradient(circle at 80% 10%, rgba(180, 0, 255, 0.15), transparent 35%),
+    radial-gradient(circle at 50% 90%, rgba(150, 255, 0, 0.12), transparent 40%),
+    linear-gradient(135deg, #0f0514, #1a0824, #12061a);
+}
+
+/* Northline full background */
+.theme-northline,
+.theme-northline .app-shell,
+.theme-northline .dashboard-inner {
+  background:
+    radial-gradient(circle at 15% 12%, rgba(34, 255, 136, 0.10), transparent 35%),
+    radial-gradient(circle at 85% 10%, rgba(0, 224, 255, 0.08), transparent 35%),
+    linear-gradient(180deg, #05070d, #07101d 45%, #04060b);
+}
+
+/* ===== BUTTON THEMING ===== */
+
+/* DriftLizrd buttons */
+.theme-bloomboard .cd-btn-primary,
+.theme-bloomboard .cd-btn.primary {
+  background: linear-gradient(90deg, #ff4faf, #ff7a00, #b6ff00);
+  color: #180a1b;
+  border: none;
+  font-weight: 900;
+}
+
+.theme-bloomboard .cd-btn-secondary,
+.theme-bloomboard .cd-btn:not(.primary) {
+  background: rgba(255,255,255,0.85);
+  color: #2d1231;
+  border: 1px solid rgba(255, 79, 175, 0.18);
+  font-weight: 800;
+}
+
+/* Northline buttons */
+.theme-northline .cd-btn-primary,
+.theme-northline .cd-btn.primary {
+  background: linear-gradient(90deg, #22ff88, #00e0ff);
+  color: #04111a;
+  border: none;
+  font-weight: 900;
+}
+
+.theme-northline .cd-btn-secondary,
+.theme-northline .cd-btn:not(.primary) {
+  background: rgba(255,255,255,0.04);
+  color: #e6edf3;
+  border: 1px solid rgba(255,255,255,0.1);
+  font-weight: 800;
+}
+
+/* ===== HEADER LOGO SIZE (balanced) ===== */
+
+.cd-header .cd-logo,
+.app-shell .cd-logo {
+  width: 44px !important;
+  height: 44px !important;
+}
+
+.cd-header .cd-logo-img,
+.app-shell .cd-logo-img {
+  width: 36px !important;
+  height: 36px !important;
+  object-fit: contain;
+}
+
+/* ===== HEADER THEMING ===== */
+
+.theme-bloomboard .cd-header {
+  background: rgba(20, 8, 24, 0.75);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 79, 175, 0.15);
+}
+
+.theme-northline .cd-header {
+  background: rgba(6, 8, 15, 0.85);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(34, 255, 136, 0.12);
+}
+
+/* =========================================================
+   Final app-shell fixes
+========================================================= */
+
+/* Full app background continuity */
+.theme-bloomboard.app-shell,
+.theme-bloomboard .app-main {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255, 0, 140, 0.18), transparent 35%),
+    radial-gradient(circle at 80% 10%, rgba(180, 0, 255, 0.15), transparent 35%),
+    radial-gradient(circle at 50% 90%, rgba(150, 255, 0, 0.12), transparent 40%),
+    linear-gradient(135deg, #0f0514, #1a0824, #12061a) !important;
+}
+
+.theme-northline.app-shell,
+.theme-northline .app-main {
+  background:
+    radial-gradient(circle at 15% 12%, rgba(34, 255, 136, 0.10), transparent 35%),
+    radial-gradient(circle at 85% 10%, rgba(0, 224, 255, 0.08), transparent 35%),
+    linear-gradient(180deg, #05070d, #07101d 45%, #04060b) !important;
+}
+
+/* Header styling */
+.theme-bloomboard .cd-header {
+  background: rgba(20, 8, 24, 0.82) !important;
+  border-bottom: 1px solid rgba(255, 79, 175, 0.14) !important;
+  backdrop-filter: blur(10px);
+}
+
+.theme-northline .cd-header {
+  background: rgba(6, 8, 15, 0.88) !important;
+  border-bottom: 1px solid rgba(34, 255, 136, 0.12) !important;
+  backdrop-filter: blur(10px);
+}
+
+/* Bigger header logos */
+
+.cd-logo {
+  width: 56px !important;
+  height: 56px !important;
+  min-width: 56px !important;
+  min-height: 56px !important;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  background: transparent !important;
+}
+
+.cd-logo-img {
+  width: 50px !important;
+  height: 50px !important;
+  max-width: 50px !important;
+  max-height: 50px !important;
+  object-fit: contain !important;
+  display: block !important;
+}
+
+
+/* Theme-specific title color */
+.theme-bloomboard .cd-title,
+.theme-bloomboard .app-sidebar-header h2,
+.theme-bloomboard .app-sidebar-subtitle,
+.theme-bloomboard .app-nav-link {
+  color: #fff4fb !important;
+}
+
+.theme-northline .cd-title,
+.theme-northline .app-sidebar-header h2,
+.theme-northline .app-sidebar-subtitle,
+.theme-northline .app-nav-link {
+  color: #e6edf3 !important;
+}
+
+/* Sidebar styling */
+.theme-bloomboard .app-sidebar-inner {
+  background:
+    radial-gradient(circle at top left, rgba(255, 79, 175, 0.16), transparent 35%),
+    linear-gradient(180deg, #17091f, #21102a) !important;
+  border-right: 1px solid rgba(255, 79, 175, 0.12);
+}
+
+.theme-northline .app-sidebar-inner {
+  background:
+    radial-gradient(circle at top left, rgba(34, 255, 136, 0.10), transparent 35%),
+    linear-gradient(180deg, #07101d, #06080f) !important;
+  border-right: 1px solid rgba(34, 255, 136, 0.10);
+}
+
+.theme-bloomboard .app-nav-link-active {
+  background: rgba(255, 79, 175, 0.18) !important;
+  color: #fff !important;
+}
+
+.theme-northline .app-nav-link-active {
+  background: rgba(34, 255, 136, 0.14) !important;
+  color: #fff !important;
+}
+
+/* Strong button overrides to beat the global yellow buttons */
+.theme-bloomboard button.cd-btn,
+.theme-bloomboard .cd-btn,
+.theme-bloomboard button.cd-btn-primary,
+.theme-bloomboard .cd-btn-primary,
+.theme-bloomboard button.primary,
+.theme-bloomboard .primary {
+  border-radius: 14px !important;
+  font-weight: 900 !important;
+}
+
+.theme-bloomboard button.cd-btn-primary,
+.theme-bloomboard .cd-btn-primary,
+.theme-bloomboard button.primary,
+.theme-bloomboard .primary {
+  background: linear-gradient(90deg, #ff4faf, #ff7a00, #b6ff00) !important;
+  color: #180a1b !important;
+  border: none !important;
+  box-shadow: 0 10px 22px rgba(255, 79, 175, 0.16) !important;
+}
+
+.theme-bloomboard .cd-btn-secondary,
+.theme-bloomboard button.cd-btn:not(.primary):not(.cd-btn-primary),
+.theme-bloomboard .cd-btn:not(.primary):not(.cd-btn-primary) {
+  background: rgba(255, 255, 255, 0.88) !important;
+  color: #2d1231 !important;
+  border: 1px solid rgba(255, 79, 175, 0.18) !important;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06) !important;
+}
+
+.theme-northline button.cd-btn,
+.theme-northline .cd-btn,
+.theme-northline button.cd-btn-primary,
+.theme-northline .cd-btn-primary,
+.theme-northline button.primary,
+.theme-northline .primary {
+  border-radius: 14px !important;
+  font-weight: 900 !important;
+}
+
+.theme-northline button.cd-btn-primary,
+.theme-northline .cd-btn-primary,
+.theme-northline button.primary,
+.theme-northline .primary {
+  background: linear-gradient(90deg, #22ff88, #00e0ff) !important;
+  color: #04111a !important;
+  border: none !important;
+  box-shadow: 0 10px 22px rgba(0, 224, 255, 0.12) !important;
+}
+
+.theme-northline .cd-btn-secondary,
+.theme-northline button.cd-btn:not(.primary):not(.cd-btn-primary),
+.theme-northline .cd-btn:not(.primary):not(.cd-btn-primary) {
+  background: rgba(255, 255, 255, 0.04) !important;
+  color: #e6edf3 !important;
+  border: 1px solid rgba(255, 255, 255, 0.10) !important;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18) !important;
+}
+
+/* =========================================================
+   Final shell/button cleanup
+========================================================= */
+
+/* ---------- Header brand layout ---------- */
+.cd-brand--logo-only {
+  gap: 0 !important;
+}
+
+.cd-brand--logo-only .cd-logo {
+  margin-right: 0 !important;
+}
+
+/* Bigger logos for family apps */
+.theme-bloomboard .cd-logo,
+.theme-northline .cd-logo {
+  width: 72px !important;
+  height: 72px !important;
+  min-width: 72px !important;
+  min-height: 72px !important;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  background: transparent !important;
+  border: none !important;
+}
+
+.theme-bloomboard .cd-logo-img,
+.theme-northline .cd-logo-img {
+  width: 64px !important;
+  height: 64px !important;
+  max-width: 64px !important;
+  max-height: 64px !important;
+  object-fit: contain !important;
+  display: block !important;
+}
+
+/* Keep CheeseDrawer more modest */
+.theme-spring .cd-logo {
+  width: 48px !important;
+  height: 48px !important;
+  min-width: 48px !important;
+  min-height: 48px !important;
+}
+
+.theme-spring .cd-logo-img {
+  width: 40px !important;
+  height: 40px !important;
+  max-width: 40px !important;
+  max-height: 40px !important;
+}
+
+/* ---------- Hamburger ---------- */
+.theme-bloomboard .hamburger-btn {
+  background: linear-gradient(90deg, #ff4faf, #b85eff) !important;
+  box-shadow: 0 10px 20px rgba(255, 79, 175, 0.18) !important;
+}
+
+.theme-bloomboard .hamburger-btn span {
+  background: #fff !important;
+}
+
+.theme-northline .hamburger-btn {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(34, 255, 136, 0.16) !important;
+  box-shadow: 0 10px 20px rgba(0, 224, 255, 0.08) !important;
+}
+
+.theme-northline .hamburger-btn span {
+  background: #22ff88 !important;
+}
+
+/* ---------- Logout ---------- */
+.theme-bloomboard .cd-logout {
+  background: rgba(255, 255, 255, 0.9) !important;
+  color: #2d1231 !important;
+  border: 1px solid rgba(255, 79, 175, 0.18) !important;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06) !important;
+  font-weight: 800 !important;
+}
+
+.theme-northline .cd-logout {
+  background: rgba(255, 255, 255, 0.05) !important;
+  color: #e6edf3 !important;
+  border: 1px solid rgba(255, 255, 255, 0.10) !important;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18) !important;
+  font-weight: 800 !important;
+}
+
+/* ---------- Dad Joke trigger ---------- */
+.theme-bloomboard .dad-joke-trigger {
+  background: linear-gradient(90deg, #ff4faf, #ff7a00, #b6ff00) !important;
+  color: #180a1b !important;
+  border: none !important;
+  border-radius: 14px !important;
+  font-weight: 900 !important;
+  box-shadow: 0 10px 22px rgba(255, 79, 175, 0.16) !important;
+}
+
+.theme-northline .dad-joke-trigger {
+  background: linear-gradient(90deg, #22ff88, #00e0ff) !important;
+  color: #04111a !important;
+  border: none !important;
+  border-radius: 14px !important;
+  font-weight: 900 !important;
+  box-shadow: 0 10px 22px rgba(0, 224, 255, 0.12) !important;
+}
+
+/* ---------- Generic themed buttons that were staying yellow ---------- */
+.theme-bloomboard button:not(.task-delete-btn):not(.event-delete-btn):not(.favorite-delete-btn):not(.list-delete-btn):not(.assistant-close-btn):not(.assistant-fab):not(.list-item-remove-btn) {
+  border-radius: 14px !important;
+}
+
+.theme-northline button:not(.task-delete-btn):not(.event-delete-btn):not(.favorite-delete-btn):not(.list-delete-btn):not(.assistant-close-btn):not(.assistant-fab):not(.list-item-remove-btn) {
+  border-radius: 14px !important;
+}
+
+/* Buttons explicitly marked as primary */
+.theme-bloomboard .cd-btn-primary,
+.theme-bloomboard .cd-btn.primary,
+.theme-bloomboard button.cd-btn-primary,
+.theme-bloomboard button.primary,
+.theme-bloomboard .drift-btn-primary {
+  background: linear-gradient(90deg, #ff4faf, #ff7a00, #b6ff00) !important;
+  color: #180a1b !important;
+  border: none !important;
+  font-weight: 900 !important;
+  box-shadow: 0 10px 22px rgba(255, 79, 175, 0.16) !important;
+}
+
+.theme-northline .cd-btn-primary,
+.theme-northline .cd-btn.primary,
+.theme-northline button.cd-btn-primary,
+.theme-northline button.primary,
+.theme-northline .north-btn-primary {
+  background: linear-gradient(90deg, #22ff88, #00e0ff) !important;
+  color: #04111a !important;
+  border: none !important;
+  font-weight: 900 !important;
+  box-shadow: 0 10px 22px rgba(0, 224, 255, 0.12) !important;
+}
+
+/* Secondary buttons */
+.theme-bloomboard .cd-btn-secondary,
+.theme-bloomboard .cd-btn:not(.primary):not(.cd-btn-primary),
+.theme-bloomboard .drift-btn-secondary {
+  background: rgba(255, 255, 255, 0.88) !important;
+  color: #2d1231 !important;
+  border: 1px solid rgba(255, 79, 175, 0.18) !important;
+  font-weight: 800 !important;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06) !important;
+}
+
+.theme-northline .cd-btn-secondary,
+.theme-northline .cd-btn:not(.primary):not(.cd-btn-primary),
+.theme-northline .north-btn-secondary {
+  background: rgba(255, 255, 255, 0.04) !important;
+  color: #e6edf3 !important;
+  border: 1px solid rgba(255, 255, 255, 0.10) !important;
+  font-weight: 800 !important;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18) !important;
+}
+
+/* ---------- Launchpad tiles ---------- */
+.theme-bloomboard .drift-link-tile {
+  background: rgba(255, 255, 255, 0.88) !important;
+  color: #2d1231 !important;
+  border: 1px solid rgba(255, 79, 175, 0.16) !important;
+  font-weight: 800 !important;
+}
+
+.theme-northline .north-link-tile {
+  background: rgba(255, 255, 255, 0.04) !important;
+  color: #e6edf3 !important;
+  border: 1px solid rgba(255, 255, 255, 0.10) !important;
+  font-weight: 800 !important;
+}
+
+.schedule-form {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.schedule-form input {
+  flex: 1;
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(0,0,0,0.1);
+}
+
+.schedule-list {
+  margin-top: 10px;
+  display: grid;
+  gap: 8px;
+}
+
+.schedule-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255,255,255,0.85);
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-weight: 700;
+}
+
+.schedule-item button {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-weight: 900;
+}
+
+/* =========================================================
+   DriftLizrd dashboard flair pass
+========================================================= */
+
+.drift-hero-art {
+  position: relative;
+  overflow: hidden;
+}
+
+.drift-floating-art {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.88;
+  z-index: 0;
+}
+
+.drift-floating-art--star {
+  width: 48px;
+  top: 12px;
+  right: 18px;
+  transform: rotate(10deg);
+}
+
+.drift-floating-art--heart {
+  width: 46px;
+  bottom: 14px;
+  left: 22px;
+  transform: rotate(-10deg);
+}
+
+.drift-floating-art--skull {
+  width: 56px;
+  top: 22px;
+  right: 92px;
+  transform: rotate(8deg);
+  opacity: 0.82;
+}
+
+.drift-hero-card .cd-card-pad {
+  position: relative;
+  z-index: 2;
+}
+
+.drift-floating-art {
+  z-index: 1;
+}
+
+.drift-weather-card {
+  background:
+    radial-gradient(circle at top left, rgba(184, 94, 255, 0.12), transparent 38%),
+    rgba(255, 249, 244, 0.98);
+}
+
+.drift-college-card .drift-college-head {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.drift-college-logo-wrap {
+  width: 84px;
+  height: 84px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(255, 79, 175, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.drift-college-logo {
+  width: 68px;
+  height: 68px;
+  object-fit: contain;
+}
+
+.drift-college-copy {
+  line-height: 1.5;
+  color: rgba(36, 18, 47, 0.76);
+}
+
+.drift-resource-pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.drift-resource-pill {
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(255, 79, 175, 0.12);
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: #2d1231;
+}
+
+.drift-jack-top {
+  display: grid;
+  grid-template-columns: 88px 1fr;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.drift-jack-photo {
+  width: 88px;
+  height: 88px;
+  border-radius: 18px;
+  object-fit: cover;
+  border: 3px solid rgba(255, 255, 255, 0.72);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.10);
+}
+
+.drift-jack-name {
+  font-weight: 900;
+  color: #24122f;
+  margin-bottom: 4px;
+}
+
+.drift-jack-sub {
+  color: rgba(36, 18, 47, 0.72);
+  line-height: 1.45;
+}
+
+.drift-schedule-card .schedule-form input {
+  background: rgba(255, 255, 255, 0.94);
+}
+
+.drift-schedule-card .schedule-item {
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(255, 79, 175, 0.10);
+  border-radius: 12px;
+}
+
+@media (max-width: 640px) {
+  .drift-college-card .drift-college-head,
+  .drift-jack-top {
+    grid-template-columns: 1fr;
+  }
+
+  .drift-college-logo-wrap,
+  .drift-jack-photo {
+    justify-self: start;
+  }
+}
+.drift-weather-mini {
+  background:
+    radial-gradient(circle at top left, rgba(184, 94, 255, 0.10), transparent 38%),
+    rgba(255, 249, 244, 0.98);
+}
+
+.drift-weather-mini .weather-forecast-strip,
+.drift-weather-mini .weather-forecast,
+.drift-weather-mini .forecast-grid,
+.drift-weather-mini .weather-note {
+  display: none !important;
+}
+
+.drift-weather-mini .weather-card-body,
+.drift-weather-mini .weather-widget,
+.drift-weather-mini .weather-widget-root {
+  margin-top: 0 !important;
+  gap: 8px !important;
+}
+
+.drift-weather-mini .weather-temp {
+  font-size: 1.8rem !important;
+}
+
+.drift-weather-mini .weather-location,
+.drift-weather-mini .weather-condition,
+.drift-weather-mini .weather-highlow,
+.drift-weather-mini .weather-description {
+  font-size: 0.92rem !important;
+}
+
+/* Palm Beach State logo polish */
+.drift-college-logo-wrap {
+  backdrop-filter: blur(6px);
+}
+
+.drift-college-logo {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+}
+
+/* Jack photo upgrade */
+.drift-jack-photo {
+  width: 88px;
+  height: 88px;
+  border-radius: 18px;
+  object-fit: cover;
+  border: 3px solid rgba(255,255,255,0.8);
+  box-shadow: 0 12px 24px rgba(0,0,0,0.18);
+  transform: rotate(-2deg);
+}
+
+/* subtle hover personality */
+.drift-jack-photo:hover {
+  transform: rotate(0deg) scale(1.04);
+}
+
+/* ===== DriftLizrd safe visual rebuild ===== */
+
+.theme-bloomboard,
+.theme-bloomboard .app-shell,
+.theme-bloomboard .app-main,
+.theme-bloomboard .dashboard-page,
+.theme-bloomboard.family-dashboard,
+.theme-bloomboard .dashboard-main-grid {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255, 0, 140, 0.18), transparent 35%),
+    radial-gradient(circle at 80% 10%, rgba(180, 0, 255, 0.15), transparent 35%),
+    radial-gradient(circle at 50% 90%, rgba(150, 255, 0, 0.10), transparent 40%),
+    linear-gradient(135deg, #0f0514, #1a0824, #12061a) !important;
+}
+
+.theme-bloomboard .cd-header {
+  background: rgba(20, 8, 24, 0.84) !important;
+  border-bottom: 1px solid rgba(255, 79, 175, 0.14) !important;
+  backdrop-filter: blur(10px);
+}
+
+.theme-bloomboard .app-sidebar-inner {
+  background:
+    radial-gradient(circle at top left, rgba(255, 79, 175, 0.12), transparent 35%),
+    linear-gradient(180deg, #17091f, #21102a) !important;
+  border-right: 1px solid rgba(255, 79, 175, 0.12);
+}
+
+.theme-bloomboard .app-nav-link,
+.theme-bloomboard .app-sidebar-header h2,
+.theme-bloomboard .app-sidebar-subtitle,
+.theme-bloomboard .cd-title {
+  color: #fff4fb !important;
+}
+
+.theme-bloomboard .app-nav-link-active {
+  background: rgba(255, 79, 175, 0.18) !important;
+  color: #ffffff !important;
+}
+
+.driftlizrd-dashboard .family-hero-card,
+.driftlizrd-dashboard .dashboard-card.cd-card {
+  background: rgba(255, 249, 244, 0.96) !important;
+  border: 1px solid rgba(255, 79, 175, 0.14) !important;
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.16);
+}
+
+.driftlizrd-dashboard .family-app-title,
+.driftlizrd-dashboard h3 {
+  color: #24122f;
+}
+
+.driftlizrd-dashboard .family-app-subtitle,
+.driftlizrd-dashboard p {
+  color: rgba(36, 18, 47, 0.76);
+}
+
+/* buttons */
+.theme-bloomboard .cd-btn,
+.theme-bloomboard .cd-btn-primary,
+.theme-bloomboard .cd-btn.primary {
+  border-radius: 14px !important;
+  font-weight: 900 !important;
+}
+
+.theme-bloomboard .cd-btn-primary,
+.theme-bloomboard .cd-btn.primary {
+  background: linear-gradient(90deg, #ff4faf, #ff7a00, #b6ff00) !important;
+  color: #180a1b !important;
+  border: none !important;
+}
+
+.theme-bloomboard .cd-btn-secondary,
+.theme-bloomboard .cd-logout,
+.theme-bloomboard .drift-link-tile {
+  background: rgba(255, 255, 255, 0.88) !important;
+  color: #2d1231 !important;
+  border: 1px solid rgba(255, 79, 175, 0.18) !important;
+}
+
+.theme-bloomboard .hamburger-btn {
+  background: linear-gradient(90deg, #ff4faf, #b85eff) !important;
+}
+
+.theme-bloomboard .hamburger-btn span {
+  background: #ffffff !important;
+}
+
+.driftlizrd-dashboard input {
+  border-radius: 10px;
+  border: 1px solid rgba(0,0,0,0.1);
+  padding: 6px 10px;
+}
+
+/* ===== Northline core look ===== */
+
+.theme-northline,
+.theme-northline .app-shell,
+.theme-northline .app-main,
+.theme-northline .dashboard-page {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(0,255,140,0.12), transparent 40%),
+    radial-gradient(circle at 80% 0%, rgba(0,180,255,0.12), transparent 40%),
+    linear-gradient(180deg, #05070d, #07101d 45%, #04060b) !important;
+}
+
+.theme-northline .cd-header {
+  background: rgba(6, 8, 15, 0.9) !important;
+  border-bottom: 1px solid rgba(34,255,136,0.12) !important;
+  backdrop-filter: blur(10px);
+}
+
+.northline-dashboard .cd-card {
+  background: rgba(11, 18, 32, 0.94) !important;
+  border: 1px solid rgba(255,255,255,0.06) !important;
+  color: #e6edf3 !important;
+  box-shadow: 0 18px 36px rgba(0,0,0,0.35);
+}
+
+/* hero */
+.north-hero-card {
+  background:
+    radial-gradient(circle at top left, rgba(34,255,136,0.12), transparent 40%),
+    rgba(11, 18, 32, 0.94) !important;
+}
+
+/* text */
+.northline-dashboard h1,
+.northline-dashboard h3 {
+  color: #e6edf3;
+}
+
+.northline-dashboard p {
+  color: rgba(230,237,243,0.7);
+}
+
+/* kicker */
+.north-kicker {
+  font-size: 0.7rem;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #22ff88;
+  margin-bottom: 6px;
+}
+
+/* eyebrow */
+.north-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 900;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #22ff88;
+  margin-bottom: 6px;
+}
+
+/* ===== Northline workout + kitty ===== */
+
+.northline-dashboard .dashboard-main-grid {
+  align-items: start;
+}
+
+.north-workout-card,
+.north-kitty-card {
+  display: grid;
+  gap: 12px;
+}
+
+.north-stat-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.north-stat-tile {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 12px;
+}
+
+.north-stat-label {
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(230, 237, 243, 0.58);
+  margin-bottom: 6px;
+}
+
+.north-stat-value {
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: #22ff88;
+}
+
+.north-stat-value--small {
+  font-size: 0.92rem;
+  line-height: 1.35;
+  color: #e6edf3;
+}
+
+.north-workout-form {
+  display: grid;
+  grid-template-columns: 1.6fr 0.7fr 0.7fr auto;
+  gap: 8px;
+}
+
+.north-workout-form input {
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.04);
+  color: #e6edf3;
+  padding: 10px 12px;
+}
+
+.north-workout-list {
+  display: grid;
+  gap: 8px;
+}
+
+.north-workout-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.north-workout-name {
+  font-weight: 800;
+  color: #e6edf3;
+}
+
+.north-workout-meta,
+.north-muted-copy {
+  color: rgba(230, 237, 243, 0.66);
+}
+
+.north-workout-item button {
+  background: transparent;
+  border: none;
+  color: #e6edf3;
+  cursor: pointer;
+  font-weight: 900;
+}
+
+.north-kitty-top {
+  display: grid;
+  grid-template-columns: 88px 1fr;
+  gap: 12px;
+  align-items: center;
+}
+
+.north-kitty-photo {
+  width: 88px;
+  height: 88px;
+  border-radius: 18px;
+  object-fit: cover;
+  border: 2px solid rgba(34, 255, 136, 0.18);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.24);
+}
+
+.north-kitty-title {
+  font-weight: 900;
+  color: #e6edf3;
+  margin-bottom: 4px;
+}
+
+.north-kitty-sub {
+  color: rgba(230, 237, 243, 0.68);
+  line-height: 1.45;
+}
+
+.north-kitty-status-list {
+  display: grid;
+  gap: 8px;
+}
+
+.north-kitty-status-item {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #e6edf3;
+}
+
+.north-kitty-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 640px) {
+  .north-workout-form {
+    grid-template-columns: 1fr;
+  }
+
+  .north-kitty-top {
+    grid-template-columns: 1fr;
+  }
+
+  .north-stat-strip {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== Northline golf / culinary / music ===== */
+
+.north-golf-card {
+  display: grid;
+  gap: 12px;
+}
+
+.north-golf-form {
+  display: grid;
+  grid-template-columns: 1.2fr 0.6fr 1.4fr auto;
+  gap: 8px;
+}
+
+.north-golf-form input {
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.04);
+  color: #e6edf3;
+  padding: 10px 12px;
+}
+
+.north-check-item {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #e6edf3;
+}
+
+.north-music-tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.north-music-tag {
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(34, 255, 136, 0.08);
+  border: 1px solid rgba(34, 255, 136, 0.14);
+  color: #9fffd1;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+@media (max-width: 640px) {
+  .north-golf-form {
+    grid-template-columns: 1fr;
+  }
+}
+
+.north-weather-card {
+  background:
+    radial-gradient(circle at top left, rgba(34, 255, 136, 0.08), transparent 40%),
+    rgba(11, 18, 32, 0.94) !important;
+}
+
+.northline-dashboard .dad-joke-trigger {
+  width: 100%;
+  justify-content: center;
+}
+
+.mini-weather-card {
+  display: grid;
+  gap: 8px;
+}
+
+.mini-weather-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mini-weather-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 1.2rem;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.mini-weather-city {
+  font-weight: 900;
+}
+
+.mini-weather-condition {
+  opacity: 0.72;
+  font-size: 0.92rem;
+}
+
+.mini-weather-temp {
+  font-size: 2rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.mini-weather-range {
+  font-size: 0.92rem;
+  opacity: 0.78;
+}
+
+.theme-bloomboard .mini-weather-card {
+  color: #24122f;
+}
+
+.theme-northline .mini-weather-card {
+  color: #e6edf3;
+}
+
+.north-golf-form input,
+.north-golf-form input::placeholder {
+  color: #e6edf3;
+}
+
+.north-golf-form input::placeholder {
+  opacity: 0.55;
+}
+
+.theme-northline input,
+.theme-northline textarea {
+  color: #e6edf3;
+}
+
+.theme-northline input::placeholder,
+.theme-northline textarea::placeholder {
+  color: rgba(230, 237, 243, 0.5);
+}
+
+/* Ask Anything polish */
+.assistant-message-row {
+  display: flex;
+  margin-bottom: 10px;
+}
+
+.assistant-message-user {
+  justify-content: flex-end;
+}
+
+.assistant-message-assistant {
+  justify-content: flex-start;
+}
+
+.assistant-message-bubble {
+  max-width: min(720px, 88%);
+  padding: 12px 14px;
+  border-radius: 16px;
+  line-height: 1.45;
+}
+
+.theme-bloomboard .assistant-message-user .assistant-message-bubble {
+  background: linear-gradient(90deg, #ff4faf, #b85eff);
+  color: #fff;
+}
+
+.theme-bloomboard .assistant-message-assistant .assistant-message-bubble {
+  background: rgba(255, 255, 255, 0.86);
+  color: #24122f;
+  border: 1px solid rgba(255, 79, 175, 0.12);
+}
+
+.theme-northline .assistant-message-user .assistant-message-bubble {
+  background: linear-gradient(90deg, #22ff88, #00e0ff);
+  color: #04111a;
+}
+
+.theme-northline .assistant-message-assistant .assistant-message-bubble {
+  background: rgba(255, 255, 255, 0.05);
+  color: #e6edf3;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.driftlizrd-dashboard .dad-joke-trigger {
+  width: 100%;
+  justify-content: center;
+}
+
+.driftlizrd-dashboard .cd-btn.primary {
+  margin-top: 8px;
+}
+
+/* Northline fitness page */
+.north-fitness-form {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr)) auto;
+  gap: 8px;
+}
+
+.north-fitness-form input {
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.04);
+  color: #e6edf3;
+  padding: 10px 12px;
+}
+
+.north-fitness-form input::placeholder {
+  color: rgba(230, 237, 243, 0.52);
+}
+
+@media (max-width: 900px) {
+  .north-fitness-form {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== APP HEADER REBUILD ===== */
+
+.cd-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  backdrop-filter: blur(10px);
+}
+
+.cd-header-inner {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  padding: 10px 14px;
+}
+
+/* Center container */
+.cd-header-logo-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* BIG logo */
+.cd-header-logo-img {
+  height: 44px;
+  width: auto;
+  object-fit: contain;
+}
+
+/* make it feel more "app-like" on mobile */
+@media (max-width: 600px) {
+  .cd-header-logo-img {
+    height: 52px;
+  }
+}
+
+/* logout button */
+.cd-logout {
+  font-size: 0.85rem;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.08);
+  color: inherit;
+}
+
+/* hamburger spacing */
+.hamburger-btn {
+  margin-right: 6px;
+}
+
+.theme-bloomboard .cd-header {
+  background: linear-gradient(180deg, rgba(20,6,30,0.9), rgba(20,6,30,0.6));
+}
+
+.theme-northline .cd-header {
+  background: linear-gradient(180deg, rgba(5,7,13,0.95), rgba(5,7,13,0.6));
+}
+
+.theme-spring .cd-header {
+  background: linear-gradient(180deg, rgba(255,247,214,0.95), rgba(255,247,214,0.7));
+}
+
+/* ===== Retro terminal splash ===== */
+
+.terminal-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #020402;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  opacity: 1;
+  transition: opacity 0.5s ease;
+}
+
+.terminal-splash--fade {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.terminal-splash__screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(circle at center, rgba(20, 90, 20, 0.08), transparent 55%),
+    #020402;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.terminal-splash__screen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(80, 255, 120, 0.08) 0px,
+      rgba(80, 255, 120, 0.08) 1px,
+      transparent 2px,
+      transparent 4px
+    );
+  opacity: 0.18;
+  pointer-events: none;
+  animation: terminalFlicker 0.14s infinite alternate;
+}
+
+.terminal-splash__screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, transparent 50%, rgba(0, 0, 0, 0.35) 100%);
+  pointer-events: none;
+}
+
+.terminal-splash__content {
+  position: relative;
+  z-index: 1;
+  color: #6cff6c;
+  text-shadow: 0 0 6px rgba(108, 255, 108, 0.35);
+  font-family: "Courier New", Courier, monospace;
+  width: min(86vw, 520px);
+}
+
+.terminal-splash__line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: clamp(1.2rem, 3vw, 2rem);
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+}
+
+.terminal-splash__prompt {
+  opacity: 0.9;
+}
+
+.terminal-splash__text {
+  white-space: pre-wrap;
+}
+
+.terminal-splash__cursor {
+  width: 0.7em;
+  height: 1.1em;
+  background: #6cff6c;
+  display: inline-block;
+  animation: terminalBlink 0.9s steps(1) infinite;
+  box-shadow: 0 0 8px rgba(108, 255, 108, 0.5);
+}
+
+.terminal-splash__heart {
+  margin: 26px auto 0;
+  color: #6cff6c;
+  font-size: clamp(0.8rem, 2vw, 1.05rem);
+  line-height: 1.05;
+  letter-spacing: 0;
+  text-shadow: 0 0 8px rgba(108, 255, 108, 0.45);
+  text-align: center;
+  width: fit-content;
+}
+
+@keyframes terminalBlink {
+  0%, 45% { opacity: 1; }
+  46%, 100% { opacity: 0; }
+}
+
+@keyframes terminalFlicker {
+  0% { opacity: 0.14; }
+  100% { opacity: 0.24; }
+}
+
+/* Header logos */
+.cd-header-logo-img {
+  height: 56px;
+  width: auto;
+  object-fit: contain;
+}
+
+.theme-bloomboard .cd-header-logo-img {
+  height: 62px;
+}
+
+.theme-northline .cd-header-logo-img {
+  height: 92px;
+  filter: drop-shadow(0 0 10px rgba(34,255,136,0.35));
+}
+
+@media (max-width: 600px) {
+  .cd-header-logo-img {
+    height: 52px;
+  }
+
+  .theme-bloomboard .cd-header-logo-img {
+    height: 58px;
+  }
+
+}
+
+/* Branded login button colors */
+.theme-bloomboard .auth-submit,
+.theme-bloomboard .branded-auth-submit {
+  background: linear-gradient(90deg, #ff4faf, #ff7a00, #b6ff00) !important;
+  color: #180a1b !important;
+  border: none !important;
+  font-weight: 900 !important;
+}
+
+.theme-northline .auth-submit,
+.theme-northline .branded-auth-submit {
+  background: linear-gradient(90deg, #22ff88, #00e0ff) !important;
+  color: #04111a !important;
+  border: none !important;
+  font-weight: 900 !important;
+}
+
+.theme-bloomboard .auth-link-btn {
+  color: #ff4faf !important;
+}
+
+.theme-northline .auth-link-btn {
+  color: #22ff88 !important;
+}
+
+.theme-bloomboard .auth-submit,
+.theme-bloomboard .branded-auth-submit {
+  background: linear-gradient(90deg, #ff4faf, #ff7a00, #b6ff00) !important;
+  color: #180a1b !important;
+  border: none !important;
+  font-weight: 900 !important;
+}
+
+.theme-northline .auth-submit,
+.theme-northline .branded-auth-submit {
+  background: linear-gradient(90deg, #22ff88, #00e0ff) !important;
+  color: #04111a !important;
+  border: none !important;
+  font-weight: 900 !important;
+}
+
+.theme-bloomboard .auth-link-btn {
+  color: #ff4faf !important;
+}
+
+.theme-northline .auth-link-btn {
+  color: #22ff88 !important;
+}
+
+@media (max-width: 600px) {
+  .theme-northline .cd-header-logo-img {
+    height: 84px;
+  }}
+
+  .terminal-splash__content {
+  position: relative;
+  z-index: 1;
+  color: #6cff6c;
+  text-shadow: 0 0 6px rgba(108, 255, 108, 0.35);
+  font-family: "Courier New", Courier, monospace;
+  width: min(86vw, 520px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ===== PBSC checklist ===== */
+
+.pbsc-checklist-card {
+  display: grid;
+  gap: 12px;
+}
+
+.pbsc-checklist-meta {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.pbsc-checklist-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 79, 175, 0.14);
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #2d1231;
+}
+
+.pbsc-checklist-list {
+  display: grid;
+  gap: 8px;
+}
+
+.pbsc-checklist-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.76);
+  border: 1px solid rgba(255, 79, 175, 0.10);
+}
+
+.pbsc-checklist-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.pbsc-checklist-left input[type="checkbox"] {
+  transform: scale(1.1);
+  accent-color: #ff4faf;
+}
+
+.pbsc-checklist-left span {
+  color: #24122f;
+  line-height: 1.4;
+}
+
+.pbsc-checklist-item--done .pbsc-checklist-left span {
+  text-decoration: line-through;
+  opacity: 0.58;
+}
+
+.pbsc-checklist-remove {
+  background: transparent;
+  border: none;
+  color: rgba(36, 18, 47, 0.58);
+  cursor: pointer;
+  font-weight: 900;
+  font-size: 0.95rem;
+}
+
+.pbsc-checklist-form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+}
+
+.pbsc-checklist-form input {
+  border-radius: 12px;
+  border: 1px solid rgba(255, 79, 175, 0.12);
+  background: rgba(255, 255, 255, 0.88);
+  color: #24122f;
+  padding: 10px 12px;
+}
+
+.pbsc-checklist-form input::placeholder {
+  color: rgba(36, 18, 47, 0.48);
+}
+
+@media (max-width: 640px) {
+  .pbsc-checklist-form {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== Teacher journey tracker ===== */
+
+.teacher-journey-card {
+  display: grid;
+  gap: 12px;
+}
+
+.teacher-journey-meta {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.teacher-journey-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 79, 175, 0.14);
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #2d1231;
+}
+
+.teacher-journey-list {
+  display: grid;
+  gap: 8px;
+}
+
+.teacher-journey-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.76);
+  border: 1px solid rgba(255, 79, 175, 0.10);
+}
+
+.teacher-journey-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.teacher-journey-left input[type="checkbox"] {
+  transform: scale(1.1);
+  accent-color: #ff4faf;
+}
+
+.teacher-journey-left span {
+  color: #24122f;
+  line-height: 1.4;
+}
+
+.teacher-journey-item--done .teacher-journey-left span {
+  text-decoration: line-through;
+  opacity: 0.58;
+}
+
+.teacher-journey-remove {
+  background: transparent;
+  border: none;
+  color: rgba(36, 18, 47, 0.58);
+  cursor: pointer;
+  font-weight: 900;
+  font-size: 0.95rem;
+}
+
+.teacher-journey-form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+}
+
+.teacher-journey-form input {
+  border-radius: 12px;
+  border: 1px solid rgba(255, 79, 175, 0.12);
+  background: rgba(255, 255, 255, 0.88);
+  color: #24122f;
+  padding: 10px 12px;
+}
+
+.teacher-journey-form input::placeholder {
+  color: rgba(36, 18, 47, 0.48);
+}
+
+@media (max-width: 640px) {
+  .teacher-journey-form {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== Tape Player ===== */
+
+.tape-player {
+  width: 100%;
+}
+
+.tape-player__deck {
+  border-radius: 20px;
+  padding: 16px;
+  position: relative;
+  overflow: hidden;
+}
+
+.tape-player--bloomboard .tape-player__deck {
+  background:
+    radial-gradient(circle at top left, rgba(255, 79, 175, 0.18), transparent 35%),
+    rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(255, 79, 175, 0.14);
+}
+
+.tape-player--northline .tape-player__deck {
+  background:
+    radial-gradient(circle at top left, rgba(34, 255, 136, 0.10), transparent 35%),
+    rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.tape-player__label {
+  margin-bottom: 14px;
+}
+
+.tape-player__title {
+  font-weight: 900;
+  font-size: 1rem;
+}
+
+.tape-player--bloomboard .tape-player__title,
+.tape-player--bloomboard .tape-player__subtitle {
+  color: #24122f;
+}
+
+.tape-player--northline .tape-player__title,
+.tape-player--northline .tape-player__subtitle {
+  color: #e6edf3;
+}
+
+.tape-player__subtitle {
+  opacity: 0.72;
+  font-size: 0.92rem;
+  margin-top: 2px;
+}
+
+.tape-player__cassette {
+  border-radius: 18px;
+  padding: 16px;
+  margin-bottom: 14px;
+  position: relative;
+}
+
+.tape-player--bloomboard .tape-player__cassette {
+  background: linear-gradient(180deg, #ffd4ec, #f8f0ff);
+  border: 2px solid rgba(36, 18, 47, 0.08);
+}
+
+.tape-player--northline .tape-player__cassette {
+  background: linear-gradient(180deg, #121926, #0b1220);
+  border: 2px solid rgba(255, 255, 255, 0.06);
+}
+
+.tape-player__window {
+  display: flex;
+  justify-content: center;
+  gap: 36px;
+  margin-bottom: 12px;
+}
+
+.tape-player__reel {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  position: relative;
+}
+
+.tape-player--bloomboard .tape-player__reel {
+  background:
+    radial-gradient(circle at center, #fff 0 18%, transparent 19%),
+    radial-gradient(circle at center, rgba(36, 18, 47, 0.15) 0 58%, transparent 59%),
+    #ff6db5;
+}
+
+.tape-player--northline .tape-player__reel {
+  background:
+    radial-gradient(circle at center, #0b1220 0 18%, transparent 19%),
+    radial-gradient(circle at center, rgba(255, 255, 255, 0.12) 0 58%, transparent 59%),
+    #22ff88;
+}
+
+.tape-player__reel.is-spinning {
+  animation: tapeSpin 1.4s linear infinite;
+}
+
+.tape-player__strip {
+  height: 10px;
+  border-radius: 999px;
+}
+
+.tape-player--bloomboard .tape-player__strip {
+  background: linear-gradient(90deg, #ff4faf, #b85eff);
+}
+
+.tape-player--northline .tape-player__strip {
+  background: linear-gradient(90deg, #22ff88, #00e0ff);
+}
+
+.tape-player__controls {
+  display: grid;
+  gap: 10px;
+}
+
+.tape-player__play {
+  border: none;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.tape-player--bloomboard .tape-player__play {
+  background: linear-gradient(90deg, #ff4faf, #ff7a00, #b6ff00);
+  color: #180a1b;
+}
+
+.tape-player--northline .tape-player__play {
+  background: linear-gradient(90deg, #22ff88, #00e0ff);
+  color: #04111a;
+}
+
+.tape-player__time {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.86rem;
+  opacity: 0.76;
+}
+
+.tape-player--bloomboard .tape-player__time {
+  color: #24122f;
+}
+
+.tape-player--northline .tape-player__time {
+  color: #e6edf3;
+}
+
+.tape-player__range {
+  width: 100%;
+}
+
+.tape-player__progress {
+  height: 8px;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.tape-player--bloomboard .tape-player__progress {
+  background: rgba(36, 18, 47, 0.12);
+}
+
+.tape-player--northline .tape-player__progress {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.tape-player__progress-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+
+.tape-player--bloomboard .tape-player__progress-fill {
+  background: linear-gradient(90deg, #ff4faf, #b85eff);
+}
+
+.tape-player--northline .tape-player__progress-fill {
+  background: linear-gradient(90deg, #22ff88, #00e0ff);
+}
+
+@keyframes tapeSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ===== Tape Player custom cassette styling ===== */
+
+.tape-player__cassette {
+  border-radius: 18px;
+  padding: 14px 16px 16px;
+  margin-bottom: 14px;
+  position: relative;
+}
+
+.tape-player__cassette-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.tape-player__cassette-label {
+  font-weight: 900;
+  font-size: 0.88rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 6px 10px;
+  border-radius: 999px;
+}
+
+.tape-player__cassette-sticker {
+  font-size: 0.8rem;
+  font-weight: 900;
+  padding: 6px 10px;
+  border-radius: 999px;
+  transform: rotate(-4deg);
+}
+
+.tape-player__middle-band {
+  height: 18px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  opacity: 0.88;
+}
+
+.tape-player--bloomboard .tape-player__cassette {
+  background:
+    radial-gradient(circle at top left, rgba(255, 79, 175, 0.16), transparent 35%),
+    linear-gradient(180deg, #ffd4ec, #f8f0ff);
+  border: 2px solid rgba(36, 18, 47, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.5);
+}
+
+.tape-player--bloomboard .tape-player__cassette-label {
+  background: linear-gradient(90deg, #ff4faf, #ff7a00);
+  color: #fff;
+}
+
+.tape-player--bloomboard .tape-player__cassette-sticker {
+  background: #b6ff00;
+  color: #24122f;
+  box-shadow: 0 4px 12px rgba(182,255,0,0.25);
+}
+
+.tape-player--bloomboard .tape-player__middle-band {
+  background: linear-gradient(90deg, rgba(255,79,175,0.95), rgba(184,94,255,0.95));
+}
+
+.tape-player--northline .tape-player__cassette {
+  background:
+    radial-gradient(circle at top left, rgba(34, 255, 136, 0.10), transparent 35%),
+    linear-gradient(180deg, #121926, #0b1220);
+  border: 2px solid rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.04);
+}
+
+.tape-player--northline .tape-player__cassette-label {
+  background: linear-gradient(90deg, #22ff88, #00e0ff);
+  color: #04111a;
+}
+
+.tape-player--northline .tape-player__cassette-sticker {
+  background: rgba(255,255,255,0.08);
+  color: #9fffd1;
+  border: 1px solid rgba(34,255,136,0.18);
+  box-shadow: 0 4px 12px rgba(34,255,136,0.12);
+}
+
+.tape-player--northline .tape-player__middle-band {
+  background: linear-gradient(90deg, rgba(34,255,136,0.85), rgba(0,224,255,0.85));
+}
+
+.tape-player__window {
+  display: flex;
+  justify-content: center;
+  gap: 36px;
+  margin-bottom: 12px;
+}
+
+.tape-player__reel {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  position: relative;
+}
+
+.tape-player__reel::before,
+.tape-player__reel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+
+.tape-player__reel::before {
+  inset: 10px;
+  border: 2px dashed rgba(255,255,255,0.28);
+}
+
+.tape-player__reel::after {
+  inset: 22px;
+  background: rgba(255,255,255,0.25);
+}
+
+.tape-player--bloomboard .tape-player__title {
+  font-family: "Permanent Marker", "Quicksand", sans-serif;
+  letter-spacing: 0.03em;
+}
+
+.tape-player--northline .tape-player__title {
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.tape-player--northline .tape-player__play {
+  box-shadow: 0 0 18px rgba(34,255,136,0.18);
+}
+
+.tape-player--bloomboard .tape-player__play {
+  box-shadow: 0 0 18px rgba(255,79,175,0.16);
+}
+
+/* FORCE Northline header logo bigger */
+.theme-northline .cd-header-logo-center {
+  min-height: 96px !important;
+}
+
+.theme-northline .cd-header-logo-img {
+  height: 88px !important;
+  max-height: 88px !important;
+  width: auto !important;
+  max-width: none !important;
+  object-fit: contain !important;
+  display: block !important;
+  filter: drop-shadow(0 0 10px rgba(34,255,136,0.35));
+}
+
+@media (max-width: 600px) {
+  .theme-northline .cd-header-logo-center {
+    min-height: 88px !important;
+  }
+
+  .theme-northline .cd-header-logo-img {
+    height: 78px !important;
+    max-height: 78px !important;
+  }
+}
+
+/* =========================================================
+   FINAL HEADER LOGO OVERRIDES
+   Put this at the VERY BOTTOM of family-themes.css
+========================================================= */
+
+.cd-header-inner {
+  grid-template-columns: 56px 1fr 88px !important;
+  align-items: center !important;
+}
+
+.cd-header-logo-center {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  min-width: 0 !important;
+  overflow: visible !important;
+}
+
+.cd-header-logo-img {
+  display: block !important;
+  width: auto !important;
+  max-width: none !important;
+  object-fit: contain !important;
+  flex-shrink: 0 !important;
+}
+
+/* DriftLizrd header logo */
+.theme-bloomboard .cd-header-logo-img {
+  height: 64px !important;
+  max-height: 64px !important;
+}
+
+/* Northline header logo */
+.theme-northline .cd-header-logo-img {
+  height: 124px !important;
+  max-height: 124px !important;
+  filter: drop-shadow(0 0 10px rgba(34, 255, 136, 0.35)) !important;
+}
+
+/* CheeseDrawer stays smaller */
+.theme-spring .cd-header-logo-img {
+  height: 52px !important;
+  max-height: 52px !important;
+}
+
+@media (max-width: 600px) {
+  .cd-header-inner {
+    grid-template-columns: 52px 1fr 82px !important;
+  }
+
+  .theme-bloomboard .cd-header-logo-img {
+    height: 58px !important;
+    max-height: 58px !important;
+  }
+
+  .theme-northline .cd-header-logo-img {
+    height: 110px !important;
+    max-height: 92px !important;
+  }
+
+  .theme-spring .cd-header-logo-img {
+    height: 48px !important;
+    max-height: 48px !important;
+  }
+}
+
+/* FORCE login logo bigger */
+.theme-northline .branded-login-logo {
+  height: 140px !important;
+  max-height: 140px !important;
+  width: auto !important;
+  max-width: none !important;
+}
+
+/* give it room */
+.theme-northline .login-logo-wrap {
+  min-height: 160px !important;
+}
+
+/* Bloomboard button text fix */
+.theme-bloomboard .auth-submit,
+.theme-bloomboard .branded-auth-submit {
+  color: #1a0f1f !important;
+}
+
+/* Northline button text fix */
+.theme-northline .auth-submit,
+.theme-northline .branded-auth-submit {
+  color: #02140c !important;
+}
+
+/* ===== Northline Fitness Firestore v1 ===== */
+
+.north-day-picker {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.north-day-pill {
+  border-radius: 999px !important;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #e6edf3;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.north-day-pill--active {
+  background: linear-gradient(90deg, #22ff88, #00e0ff) !important;
+  color: #04111a !important;
+  border: none !important;
+}
+
+.north-progress-wrap {
+  display: grid;
+  gap: 8px;
+}
+
+.north-progress-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: rgba(230, 237, 243, 0.78);
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.north-progress-bar {
+  height: 10px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.north-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #22ff88, #00e0ff);
+  transition: width 180ms ease;
+}
+
+.north-session-notes {
+  margin-top: 12px;
+  min-height: 92px;
+  width: 100%;
+  resize: vertical;
+  border-radius: 14px;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #e6edf3;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.north-session-notes::placeholder {
+  color: rgba(230, 237, 243, 0.5);
+}
+
+.north-workout-full {
+  grid-column: 1 / -1;
+}
+
+.north-exercise-list {
+  display: grid;
+  gap: 12px;
+}
+
+.north-exercise-card {
+  border-radius: 18px;
+  padding: 14px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.north-exercise-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.north-exercise-name {
+  font-size: 1.02rem;
+  font-weight: 900;
+  color: #e6edf3;
+}
+
+.north-exercise-target {
+  margin-top: 4px;
+  color: rgba(230, 237, 243, 0.72);
+  font-size: 0.92rem;
+}
+
+.north-exercise-note {
+  margin-top: 4px;
+  color: rgba(126, 255, 187, 0.78);
+  font-size: 0.88rem;
+}
+
+.north-set-grid {
+  display: grid;
+  gap: 8px;
+}
+
+.north-set-row {
+  display: grid;
+  grid-template-columns: 72px 1fr 1fr 92px;
+  gap: 8px;
+  align-items: center;
+}
+
+.north-set-number {
+  font-weight: 900;
+  color: rgba(230, 237, 243, 0.76);
+}
+
+.north-set-row input {
+  width: 100%;
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #e6edf3;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.north-set-row input::placeholder {
+  color: rgba(230, 237, 243, 0.42);
+}
+
+.north-set-check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: rgba(230, 237, 243, 0.82);
+  font-weight: 800;
+}
+
+.north-set-check input {
+  accent-color: #22ff88;
+}
+
+.north-plan-day-button {
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+}
+
+@media (max-width: 720px) {
+  .north-exercise-header {
+    flex-direction: column;
+  }
+
+  .north-set-row {
+    grid-template-columns: 1fr;
+  }
 }

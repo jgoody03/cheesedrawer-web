@@ -1,28 +1,35 @@
-// src/components/ProtectedRoute.jsx
 import { useEffect, useState } from "react";
-import { Navigate } from "react-router-dom";
+import { Navigate, useLocation } from "react-router-dom";
 import { onAuthStateChanged } from "firebase/auth";
 import { auth } from "../firebase";
 
 export default function ProtectedRoute({ children }) {
-  const [checking, setChecking] = useState(true);
-  const [user, setUser] = useState(auth.currentUser);
+  const location = useLocation();
+  const [checkingAuth, setCheckingAuth] = useState(true);
+  const [user, setUser] = useState(null);
 
   useEffect(() => {
     const unsub = onAuthStateChanged(auth, (firebaseUser) => {
-      setUser(firebaseUser);
-      setChecking(false);
+      setUser(firebaseUser || null);
+      setCheckingAuth(false);
     });
 
     return () => unsub();
   }, []);
 
-  if (checking) {
+  if (checkingAuth) {
     return <div className="full-screen-center">Checking your session…</div>;
   }
 
   if (!user) {
-    return <Navigate to="/login" replace />;
+    const pathname = location.pathname || "/";
+    const loginPath = pathname.startsWith("/bloomboard")
+      ? "/bloomboard/login"
+      : pathname.startsWith("/northline")
+      ? "/northline/login"
+      : "/login";
+
+    return <Navigate to={loginPath} replace />;
   }
 
   return children;
